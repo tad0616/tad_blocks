@@ -43,23 +43,8 @@ $bid  = Request::getInt('bid');
 switch ($op) {
 
     case 'save_and_re_build_logo':
+        Utility::xoops_security_check();
         save_and_re_build_logo();
-        header("location: {$_SERVER['PHP_SELF']}");
-        exit;
-
-    case "block_form":
-        block_form($type, $bid);
-        break;
-
-    case "block_save":
-        Utility::xoops_security_check();
-        block_save($type, $TDC, $bid);
-        header("location: {$_SERVER['PHP_SELF']}");
-        exit;
-
-    case "block_del":
-        Utility::xoops_security_check();
-        block_del($bid);
         header("location: {$_SERVER['PHP_SELF']}");
         exit;
 
@@ -83,7 +68,7 @@ include_once XOOPS_ROOT_PATH . '/footer.php';
 //列出所有區塊
 function all_blocks()
 {
-    global $xoopsDB, $xoopsTpl, $tags;
+    global $xoopsDB, $xoopsTpl, $tags, $position_arr;
 
     $Bootstrap3Editable     = new Bootstrap3Editable();
     $Bootstrap3EditableCode = $Bootstrap3Editable->render('.editable', 'ajax.php');
@@ -91,6 +76,10 @@ function all_blocks()
 
     tad_themes_setup();
     $all_blocks = $all_dir = [];
+    // 先建立每個位置的空陣列，避免樣板讀取不存在的位置
+    foreach (array_keys($position_arr) as $side_key) {
+        $all_blocks[$side_key] = [];
+    }
 
     $sql = 'SELECT a.*, b.module_id, c.name AS mod_name, c.dirname FROM `' . $xoopsDB->prefix('newblocks') . '` AS a
     LEFT JOIN `' . $xoopsDB->prefix('block_module_link') . '` AS b ON a.bid=b.block_id
@@ -129,6 +118,9 @@ function all_blocks()
 
     $xoopsTpl->assign('all_blocks', $all_blocks);
     Utility::get_jquery(true);
+
+    // 標題圖片設定表單的 token
+    Utility::token_form();
 
     $FormValidator = new FormValidator('#myForm', true);
     $FormValidator->render();

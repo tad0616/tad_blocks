@@ -52,6 +52,22 @@ if (is_dir($dir)) {
     }
 }
 
+// 判斷是否為 type/ 目錄下實際存在的區塊類型（空字串代表所見即所得）
+function is_valid_block_type($type = '')
+{
+    global $type_arr;
+    $type = (string) $type;
+    if ($type === '') {
+        return true;
+    }
+    foreach (array_keys($type_arr) as $key) {
+        if (is_string($key) && $key === $type) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // tad_themes 的設定
 function tad_themes_setup()
 {

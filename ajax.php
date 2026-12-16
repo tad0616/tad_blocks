@@ -42,8 +42,12 @@ switch ($op) {
         exit;
 
     case "change_newblock":
-        Tools::change_newblock($bid, $col, $val);
-        header("location: {$_SERVER['HTTP_REFERER']}");
+        // 透過連結只允許切換顯示狀態
+        if ($col !== 'visible') {
+            redirect_header('blocks.php', 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+        }
+        Tools::change_newblock($bid, 'visible', (int) $val ? 1 : 0);
+        header('location: ' . ($_SERVER['HTTP_REFERER'] ?? 'blocks.php'));
         exit;
 
     case "visible":
@@ -61,9 +65,6 @@ switch ($op) {
     case "setting_form":
         $form = setting_form($bid);
         die($form);
-
-    case "echo":
-        die("<img src='$val'>");
 
     case "save_sort":
         save_sort();
@@ -87,7 +88,12 @@ function setting_form($bid)
     $result = Utility::query($sql, 'i', [$bid]) or die($sql);
 
     $block = $xoopsDB->fetchArray($result);
-    $save  = _TAD_SAVE;
+    if (!$block) {
+        return '';
+    }
+    $save     = _TAD_SAVE;
+    $selected = '';
+    $bid      = (int) $bid;
 
     $title        = $block['title'];
     $display_link = $display_file = $display_help = 'style="display:none;"';
@@ -107,6 +113,10 @@ function setting_form($bid)
         }
     }
 
+    // 輸出到 HTML 前跳脫標題
+    $full_title = htmlspecialchars($block['title'], ENT_QUOTES, 'UTF-8');
+    $title      = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+
     $url    = XOOPS_URL;
     $choose = _MD_TAD_BLOCKS_CHOOSE;
     $hide   = _MD_TAD_BLOCKS_TITLE_HIDE;
@@ -121,7 +131,7 @@ function setting_form($bid)
 $jquery
 <link rel="stylesheet" type="text/css" media="all" title="Style sheet" href="$url/modules/tad_blocks/css/module.css">
 
-<h4>{$block['title']}</h4>
+<h4>{$full_title}</h4>
 <form action="ajax.php" method="post" enctype="multipart/form-data">
     <input type="text" name="value" value="$title">
     <select name="tag" id="tag">
@@ -176,7 +186,7 @@ function update_title($bid, $title = '', $need_tag = '', $link_url = '')
     // 圖片類的
     if (in_array($need_tag, $file_up)) {
         // 自行上傳的
-        if ($_FILES['tag2']['name']) {
+        if (!empty($_FILES['tag2']['name'])) {
             $TadUpFiles = new TadUpFiles("tad_blocks");
             $TadUpFiles->set_col($need_tag, $bid);
             $files_sn    = $TadUpFiles->upload_one_file($_FILES['tag2']['name'], $_FILES['tag2']['tmp_name'], $_FILES['tag2']['type'], $_FILES['tag2']['size'], null, null, null, null, true);
@@ -200,7 +210,7 @@ function update_title($bid, $title = '', $need_tag = '', $link_url = '')
 
     $new_title = $need_tag ? "{$title}[$need_tag]{$new_tag_url}" : $title;
     Tools::change_newblock($bid, 'title', $new_title);
-    die($title);
+    die(htmlspecialchars($title, ENT_QUOTES, 'UTF-8'));
 }
 
 function save_sort()

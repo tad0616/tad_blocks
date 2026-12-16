@@ -56,11 +56,14 @@ class Tools
     {
         global $xoopsDB;
 
-        $col = Utility::check_string($col);
-        $val = $xoopsDB->escape($val);
+        // 只允許修改特定欄位，避免改到 c_type 等敏感欄位
+        if (!in_array($col, ['visible', 'title'], true)) {
+            die('UPDATE error');
+        }
 
+        // 值已用參數綁定，不可再 escape，否則會存入多餘的反斜線
         $sql = 'UPDATE `' . $xoopsDB->prefix('newblocks') . '` SET `' . $col . '`=? WHERE `bid`=?';
-        if (Utility::query($sql, 'si', [$val, $bid], true, false, null, true)) {
+        if (Utility::query($sql, 'si', [$val, $bid])) {
             return;
         } else {
             die('UPDATE error');

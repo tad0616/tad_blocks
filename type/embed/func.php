@@ -13,6 +13,7 @@ function get_content($bid = 0)
         $xoopsTpl->assign($k, $v);
     }
     $xoopsTpl->assign('default', $default);
+    $block = [];
 
     // 傳回陣列的項目
     if ($bid) {
@@ -32,7 +33,9 @@ function get_content($bid = 0)
 
     $CodeMirror = new CodeMirror('content_code');
     $CodeMirror->render();
-    $block['content'][0] = stripslashes($block['content'][0]);
+    $block['content'][0] = stripslashes($block['content'][0] ?? '');
+    // 在 PHP 端處理好再交給樣板，避免在樣板使用 PHP 函式當修飾器
+    $xoopsTpl->assign('content_text', $block['content'][0]);
     // Utility::dd($block);
     return $block;
 }
@@ -44,6 +47,5 @@ function mk_content($bid, $TDC)
     // $myts = \MyTextSanitizer::getInstance();
     // $content = addslashes($TDC['content']);
     // return $content;
-    Utility::test($TDC['content'], 'content', 'dd');
-    return $TDC['content'];
+    return $TDC['content'] ?? '';
 }

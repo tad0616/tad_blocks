@@ -63,6 +63,7 @@
         </div>
 
         <div class="text-center" style="margin: 1.875rem auto;">
+            <{$token_form|default:''}>
             <button type="submit" class="btn btn-primary" name="op" value="save_and_re_build_logo"><{$smarty.const._MD_TAD_BLOCKS_LOGO_MAKE_PNG}></button>
         </div>
     </form>

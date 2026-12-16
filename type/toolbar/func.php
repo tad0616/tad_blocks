@@ -13,6 +13,7 @@ function get_content($bid = 0)
         $xoopsTpl->assign($k, $v);
     }
     $xoopsTpl->assign('default', $default);
+    $block = [];
 
     // 傳回陣列的項目
     if ($bid) {
@@ -30,7 +31,7 @@ function get_content($bid = 0)
         }
     }
 
-    $CkEditor = new CkEditor('tad_blocks', "content", $content);
+    $CkEditor = new CkEditor('tad_blocks', "content", '');
     $CkEditor->setHeight(350);
     $CkEditor->setVar('wcag', false);
     // $CkEditor->setToolbarSet('mySimple');

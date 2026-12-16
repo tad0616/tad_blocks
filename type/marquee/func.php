@@ -10,6 +10,7 @@ function get_content($bid = 0)
         $xoopsTpl->assign($k, $v);
     }
     $xoopsTpl->assign('default', $default);
+    $block = [];
 
     // 傳回陣列的項目
     if ($bid) {

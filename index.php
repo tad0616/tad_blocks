@@ -28,6 +28,10 @@ use XoopsModules\Tadtools\Utility;
 /*-----------引入檔案區--------------*/
 require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'tad_blocks_index.tpl';
+// 頁面內容依登入者而異，停用模組快取，避免同群組使用者看到他人的區塊
+if (isset($xoopsModule) && is_object($xoopsModule)) {
+    $GLOBALS['xoopsConfig']['module_cache'][$xoopsModule->getVar('mid')] = 0;
+}
 require_once XOOPS_ROOT_PATH . '/header.php';
 
 /*-----------執行動作判斷區----------*/
@@ -61,7 +65,7 @@ switch ($op) {
         Utility::xoops_security_check();
         block_save($type, $TDC, $bid, $bbid, $old_display);
         if ($bid) {
-            redirect_header($_SERVER['HTTP_REFERER'], 3, "已成功執行！");
+            redirect_header($_SERVER['HTTP_REFERER'] ?? $_SERVER['PHP_SELF'], 3, "已成功執行！");
         } else {
             redirect_header($_SERVER['PHP_SELF'], 3, "已成功新增！");
         }
@@ -117,19 +121,20 @@ function my_blocks()
     while ($all = $xoopsDB->fetchArray($result)) {
         $TadDataCenter->set_col('bid', $all['bid']);
         $block              = $TadDataCenter->getData();
-        $all['position']    = $position_arr[$all['side']];
-        $all['type']        = $type_arr[$all['type']];
+        $all['position']    = $position_arr[$all['side']] ?? '';
+        $all['type']        = $type_arr[$all['type']] ?? $type_arr[0];
         $all['block']       = $block;
-        $all['clean_title'] = $all['title'];
+        $all['clean_title'] = (string) $all['title'];
         $all['pic']         = '';
+        $all['tag']         = '';
         foreach ($tags as $tag) {
-            $start = strpos($all['title'], "[$tag]");
+            $start = strpos((string) $all['title'], "[$tag]");
             if ($start !== false) {
                 $all['tag']         = "<span class='badge badge-success bg-success'>$tag</span>";
                 $all['clean_title'] = substr($all['title'], 0, $start);
                 if (in_array($tag, $show_file)) {
                     $start      = $start + strlen("[$tag]");
-                    $pic        = substr($all['title'], $start);
+                    $pic        = htmlspecialchars(substr($all['title'], $start), ENT_QUOTES, 'UTF-8');
                     $all['pic'] = "<img src='{$pic}' alt='[$tag]'>";
                 }
             }
@@ -159,6 +164,8 @@ function block_form($type = '', $bid = 0, $bbid = 0)
     $uid            = $xoopsUser ? $xoopsUser->uid() : 0;
 
     $and_uid = $tad_blocks_adm ? '' : "AND `uid`={$uid}";
+    $title   = $content   = '';
+    $visible = 1;
 
     //判斷目前使用者是否有：建立自訂區塊
     $add_block = Utility::power_chk($module_dirname, 1);
@@ -215,16 +222,21 @@ function block_form($type = '', $bid = 0, $bbid = 0)
             $weight = 0;
         }
 
+        // 只接受 type/ 目錄下實際存在的類型
+        if (!is_valid_block_type($type)) {
+            $type = '';
+        }
+
         if ($type) {
             require __DIR__ . "/type/{$type}/func.php";
-            $block = get_content($bid);
+            $block = get_content($bid) ?: [];
         } else {
             // 傳回陣列的項目
             if ($bid) {
                 $TadDataCenter->set_col('bid', $bid);
                 $block = $TadDataCenter->getData();
             }
-            $CkEditor = new CkEditor($module_dirname, "TDC[content]", $block['content'][0]);
+            $CkEditor = new CkEditor($module_dirname, "TDC[content]", $block['content'][0] ?? '');
             $CkEditor->setHeight(350);
             $editor = $CkEditor->render();
             $xoopsTpl->assign('editor', $editor);
@@ -235,11 +247,11 @@ function block_form($type = '', $bid = 0, $bbid = 0)
         $xoopsTpl->assign('weight', $weight);
         $xoopsTpl->assign('type', $type);
         $xoopsTpl->assign('visible', $visible);
-        $xoopsTpl->assign('display', $block['display'][0]);
+        $xoopsTpl->assign('display', $block['display'][0] ?? 0);
 
         include_once XOOPS_ROOT_PATH . "/class/xoopsformloader.php";
 
-        $groups = $block['groups'] ? $block['groups'] : [1, 2, 3];
+        $groups = !empty($block['groups']) ? $block['groups'] : [1, 2, 3];
         // $sel_grp = new \XoopsFormSelectCheckGroup('groups', "TDC[groups]", $groups);
         $sel_grp = new \XoopsFormSelectGroup('groups', "TDC[groups]", true, $groups, 6, true);
         $xoopsTpl->assign('sel_grp', $sel_grp->render());
@@ -264,18 +276,24 @@ function import_remote_image($img_url = '')
         return '';
     }
 
+    // 固定連線到上面檢查過的 IP，避免 DNS 重新綁定繞過內網檢查
+    $port = !empty($parts['port']) ? (int) $parts['port'] : (strtolower($parts['scheme']) === 'https' ? 443 : 80);
+
     $ch = curl_init($img_url);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_TIMEOUT        => 15,
         CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_RESOLVE        => ["{$parts['host']}:{$port}:{$ip}"],
+        CURLOPT_MAXFILESIZE    => 5 * 1024 * 1024,
         CURLOPT_SSL_VERIFYPEER => false,
         CURLOPT_USERAGENT      => 'Mozilla/5.0',
     ]);
     $data = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    // PHP 8.0 起 curl_close() 已無作用，8.5 起棄用，改為釋放變數
+    unset($ch);
 
     if ($data === false || $code != 200 || strlen($data) > 5 * 1024 * 1024) {
         return '';
@@ -303,6 +321,10 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
 {
     global $xoopsDB, $xoopsUser, $tags, $tad_blocks_adm;
     $type = Utility::check_string($type);
+    if (!is_valid_block_type($type)) {
+        redirect_header($_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+        exit;
+    }
 
     $mk_pic         = ['pic', 'img'];
     $module_dirname = 'tad_blocks';
@@ -325,9 +347,12 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
         }
     }
 
-    $title  = $TDC['title'];
-    $side   = $TDC['side'];
-    $weight = (int) $TDC['weight'];
+    $title   = (string) ($TDC['title'] ?? '');
+    $side    = (int) ($TDC['side'] ?? 0);
+    $weight  = (int) ($TDC['weight'] ?? 0);
+    $display = ((int) ($TDC['display'] ?? 0) === -1) ? -1 : 0;
+    $groups  = array_values(array_filter(array_map('intval', (array) ($TDC['groups'] ?? []))));
+    $tag2    = '';
 
     if (!empty($TDC['url_json_code'])) {
         $link_arr = json_decode($TDC['url_json_code'], true);
@@ -335,6 +360,15 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
         $maxKey   = $urlKeys ? max($urlKeys) + 1 : 0;
         if (!empty($link_arr)) {
             foreach ($link_arr as $item) {
+                // 批次匯入的資料來自外部網頁，只接受 http(s) 網址，標題去除 HTML
+                $item_url = trim((string) ($item['url'] ?? ''));
+                $scheme   = strtolower((string) parse_url($item_url, PHP_URL_SCHEME));
+                if (!in_array($scheme, ['http', 'https'], true) || !filter_var($item_url, FILTER_VALIDATE_URL)) {
+                    continue;
+                }
+                $item['url']   = $item_url;
+                $item['title'] = trim(strip_tags((string) ($item['title'] ?? '')));
+
                 if ($type == 'menu') {
                     $TDC['icon'][$maxKey]    = 'fa-solid fa-star';
                     $TDC['m_color'][$maxKey] = '#008092';
@@ -393,15 +427,16 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
         if ($bid) {
             // 新增區塊顯示方式
             $sql = 'REPLACE INTO `' . $xoopsDB->prefix('block_module_link') . '` (`block_id`, `module_id`) VALUES (?, ?)';
-            Utility::query($sql, 'ii', [$bid, $TDC['display']]) or Utility::web_error($sql);
+            Utility::query($sql, 'ii', [$bid, $display]) or Utility::web_error($sql);
 
             // 新增區塊讀取權限
-            foreach ($_POST['TDC']['groups'] as $group_id) {
+            foreach ($groups as $group_id) {
                 $sql = 'REPLACE INTO `' . $xoopsDB->prefix('group_permission') . '` (`gperm_groupid`, `gperm_itemid`, `gperm_modid`, `gperm_name`) VALUES (?, ?, 1, ?)';
                 Utility::query($sql, 'iis', [$group_id, $bid, 'block_read']) or Utility::web_error($sql);
 
             }
-            $TDC['groups'] = $_POST['TDC']['groups'];
+            $TDC['groups']  = $groups;
+            $TDC['display'] = $display;
 
             $TadDataCenter = new TadDataCenter('tad_blocks');
 
@@ -468,21 +503,22 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
             Utility::query($sql, 'ssiiii', [$title . $tag2, $content, $side, $weight, $last_modified, $bid]) or Utility::web_error($sql);
 
             // 更新區塊顯示方式
-            if ($old_display != $TDC['display']) {
+            if ((int) $old_display !== $display) {
                 $sql = 'UPDATE `' . $xoopsDB->prefix('block_module_link') . '` SET `module_id`=? WHERE `block_id`=?';
-                Utility::query($sql, 'ii', [$TDC['display'], $bid]) or Utility::web_error($sql);
+                Utility::query($sql, 'ii', [$display, $bid]) or Utility::web_error($sql);
             }
+            $TDC['display'] = $display;
 
             // 刪除區塊權限
             $sql = 'DELETE FROM `' . $xoopsDB->prefix('group_permission') . '` WHERE `gperm_itemid`=? AND `gperm_modid`=1 AND `gperm_name`=?';
             Utility::query($sql, 'is', [$bid, 'block_read']) or Utility::web_error($sql);
 
             // 更新區塊讀取權限
-            foreach ($_POST['TDC']['groups'] as $group_id) {
+            foreach ($groups as $group_id) {
                 $sql = 'REPLACE INTO `' . $xoopsDB->prefix('group_permission') . '` (`gperm_groupid`, `gperm_itemid`, `gperm_modid`, `gperm_name`) VALUES (?, ?, 1, ?)';
                 Utility::query($sql, 'iis', [$group_id, $bid, 'block_read']) or Utility::web_error($sql);
             }
-            $TDC['groups'] = $_POST['TDC']['groups'];
+            $TDC['groups'] = $groups;
 
             $TadDataCenter = new TadDataCenter('tad_blocks');
             $TadDataCenter->set_col('bid', $bid);

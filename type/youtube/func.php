@@ -55,10 +55,12 @@ EOD;
 //抓取 Youtube ID
 function getYouTubeId($ytURL = '')
 {
+    $ytURL = (string) $ytURL;
     if (0 === mb_strpos($ytURL, 'https://youtu.be/')) {
-        return mb_substr($ytURL, 16);
+        // 去掉 https://youtu.be/ 前綴（17 字元）與後面的查詢參數
+        return htmlspecialchars((string) strtok(mb_substr($ytURL, 17), '?&#'),ENT_QUOTES, 'UTF-8');
     }
-    parse_str(parse_url($ytURL, PHP_URL_QUERY), $params);
+    parse_str((string) parse_url($ytURL, PHP_URL_QUERY), $params);
 
-    return $params['v'];
+    return htmlspecialchars((string) ($params['v'] ?? ''), ENT_QUOTES, 'UTF-8');
 }

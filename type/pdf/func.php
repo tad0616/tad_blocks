@@ -12,6 +12,7 @@ function get_content($bid = 0)
         $xoopsTpl->assign($k, $v);
     }
     $xoopsTpl->assign('default', $default);
+    $block = [];
 
     // 傳回陣列的項目
     if ($bid) {
@@ -50,7 +51,7 @@ function mk_content($bid, $TDC)
     $content = <<<"EOD"
 <link href="$url/modules/tad_blocks/type/pdf/embed-responsive.css" rel="stylesheet">
 <div class="embed-responsive embed-responsive-{$rate} ratio ratio-{$rate}">
-    <iframe id="tad_block_menu_"$bid" title="$title" class="embed-responsive-item" src="{$pdf_url}" allowfullscreen scrolling="{$scrolling}"></iframe>
+    <iframe id="tad_block_pdf_{$bid}" title="$title" class="embed-responsive-item" src="{$pdf_url}" allowfullscreen scrolling="{$scrolling}"></iframe>
 </div>
 EOD;
 

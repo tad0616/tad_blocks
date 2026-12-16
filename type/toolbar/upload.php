@@ -1,13 +1,19 @@
 <?php
 use Xmf\Request;
 use XoopsModules\Tadtools\TadUpFiles;
+use XoopsModules\Tadtools\Utility;
 
 require_once '../../../../mainfile.php';
 
-$op = Request::getString('op');
+// 僅限登入且具「建立自訂區塊」權限者上傳
+if (!$xoopsUser || !Utility::power_chk('tad_blocks', 1, '', true, 'tad_blocks')) {
+    header('HTTP/1.1 403 Forbidden');
+    exit;
+}
+
+$op   = Request::getString('op');
 $sort = Request::getInt('sort');
 
-require_once '../../../../mainfile.php';
 $TadUpFiles = new TadUpFiles('tad_blocks');
 
 $rand = mt_rand(0, 999999);

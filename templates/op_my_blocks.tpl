@@ -25,7 +25,7 @@
                             <a href="ajax.php?op=change_newblock&bid=<{$b.bid}>&col=visible&val=1" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"><img src="images/no.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"></a>
                         <{/if}>
                         <span class="badge badge-info bg-info"><{$b.bid}></span>
-                        <{$b.clean_title}>
+                        <{$b.clean_title|escape:'html'}>
                         <{$b.tag}>
                         <{$b.pic}>
                     <{else}>
@@ -45,8 +45,8 @@
                 </td>
                 <td>
                     <{if $b.bid|default:false}>
-                        <a href="javascript:block_del(<{$b.bid}>)" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}> <{$b.clean_title}>"><i class="fa fa-trash" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
-                        <a href="index.php?op=block_form&bid=<{$b.bid}>" class="btn btn-sm btn-warning" aria-label="<{$smarty.const._TAD_EDIT}> <{$b.clean_title}>"><i class="fa fa-pencil" aria-hidden="true"></i>  <{$smarty.const._TAD_EDIT}></a>
+                        <a href="javascript:block_del(<{$b.bid}>)" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}> <{$b.clean_title|escape:'html'}>"><i class="fa fa-trash" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
+                        <a href="index.php?op=block_form&bid=<{$b.bid}>" class="btn btn-sm btn-warning" aria-label="<{$smarty.const._TAD_EDIT}> <{$b.clean_title|escape:'html'}>"><i class="fa fa-pencil" aria-hidden="true"></i>  <{$smarty.const._TAD_EDIT}></a>
                     <{else}>
                         <a href="javascript:block_del(<{$b.bbid}>)" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
                         <a href="index.php?op=block_form&bbid=<{$b.bbid}>" class="btn btn-sm btn-warning" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil" aria-hidden="true"></i>  <{$smarty.const._TAD_EDIT}></a>

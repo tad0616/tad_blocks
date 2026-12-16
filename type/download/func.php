@@ -13,6 +13,7 @@ function get_content($bid = 0)
         $xoopsTpl->assign($k, $v);
     }
     $xoopsTpl->assign('default', $default);
+    $block = [];
     // 傳回陣列的項目
     if ($bid) {
         $arr           = ['groups'];
@@ -29,7 +30,7 @@ function get_content($bid = 0)
         }
     }
 
-    $file_col_sn = $block['file_col_sn'][0] ? $block['file_col_sn'][0] : $default['file_col_sn'];
+    $file_col_sn = !empty($block['file_col_sn'][0]) ? $block['file_col_sn'][0] : $default['file_col_sn'];
 
     $TadUpFiles = new TadUpFiles("tad_blocks");
     $TadUpFiles->set_col("download", $file_col_sn);

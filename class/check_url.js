@@ -91,25 +91,43 @@ function renderLinkItem(result) {
         ? '<svg class="status-ok" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
         : '<svg class="status-error" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
 
-    const logoHTML = result.logo
-        ? `<img src="${result.logo}" class="link-logo" onerror="this.style.display='none'">`
-        : '';
+    // 標題與網址來自貼上的外部內容，一律用 textContent／屬性設定，不拼進 innerHTML
+    const content = document.createElement('div');
+    content.className = 'link-content';
 
-    item.innerHTML = `
-        <div class="link-content">
-            ${logoHTML}
-            <div class="link-info">
-                <div class="link-title">
-                    ${statusIcon}
-                    <span>${result.title || '無標題'}</span>
-                </div>
-                <a href="${result.url}" target="_blank" rel="noopener noreferrer" class="link-url">
-                    ${result.url}
-                </a>
-                <div class="link-status">狀態: ${result.statusCode}</div>
-            </div>
-        </div>
-    `;
+    if (result.logo) {
+        const logo = document.createElement('img');
+        logo.src = result.logo;
+        logo.className = 'link-logo';
+        logo.alt = '';
+        logo.addEventListener('error', () => { logo.style.display = 'none'; });
+        content.appendChild(logo);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'link-info';
+
+    const titleBox = document.createElement('div');
+    titleBox.className = 'link-title';
+    titleBox.innerHTML = statusIcon; // 固定的 SVG 字串
+    const titleText = document.createElement('span');
+    titleText.textContent = result.title || '無標題';
+    titleBox.appendChild(titleText);
+
+    const link = document.createElement('a');
+    link.href = result.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'link-url';
+    link.textContent = result.url;
+
+    const status = document.createElement('div');
+    status.className = 'link-status';
+    status.textContent = '狀態: ' + result.statusCode;
+
+    info.append(titleBox, link, status);
+    content.appendChild(info);
+    item.appendChild(content);
 
     return item;
 }
@@ -129,8 +147,6 @@ analyzeBtn.addEventListener('click', async () => {
 
     // 使用 CKEditor API 獲取內容
     const content = editorInstance.getData();
-
-    console.log('獲取到的內容:', content); // 調試用
 
     if (!content.trim()) {
         alert('請先貼上包含連結的內容！');

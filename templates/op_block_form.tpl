@@ -11,7 +11,7 @@
                 <{/if}>
 
                 <{$smarty.const._MD_TAD_BLOCKS_MODIFY}>
-                <{$title|default:''}>
+                <{$title|default:''|escape:'html'}>
                 <input type="hidden" name="type" value="<{$type|default:''}>">
             <{else}>
                 <label for="type"><{$smarty.const._MD_TAD_BLOCKS_NEW}></label>
@@ -28,7 +28,7 @@
                 <div class="input-group-prepend input-group-addon">
                     <label class="input-group-text" for="title"><{$smarty.const._MD_TAD_BLOCKS_TITLE}></label>
                 </div>
-                <input type="text" class="form-control" name="TDC[title]" id="title" placeholder="<{$smarty.const._MD_TAD_BLOCKS_ADD_TITLE}>" value="<{if $title|default:false}><{$title|default:''}><{else}><{$default.title}><{/if}>">
+                <input type="text" class="form-control" name="TDC[title]" id="title" placeholder="<{$smarty.const._MD_TAD_BLOCKS_ADD_TITLE}>" value="<{if $title|default:false}><{$title|default:''|escape:'html'}><{else}><{$default.title|default:''|escape:'html'}><{/if}>">
             </div>
         </div>
         <div class="form-group">
