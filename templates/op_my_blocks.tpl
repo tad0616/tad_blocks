@@ -20,11 +20,11 @@
                 <td>
                     <{if $b.bid|default:false}>
                         <{if $b.visible=='1'}>
-                            <a href="ajax.php?op=change_newblock&bid=<{$b.bid}>&col=visible&val=0" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"><img src="images/yes.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"></a>
+                            <a href="ajax.php?op=change_newblock&bid=<{$b.bid}>&col=visible&val=0&XOOPS_TOKEN_REQUEST=<{$XOOPS_TOKEN_REQUEST|default:''|escape:'url'}>" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"><img src="images/yes.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"></a>
                         <{else}>
-                            <a href="ajax.php?op=change_newblock&bid=<{$b.bid}>&col=visible&val=1" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"><img src="images/no.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"></a>
+                            <a href="ajax.php?op=change_newblock&bid=<{$b.bid}>&col=visible&val=1&XOOPS_TOKEN_REQUEST=<{$XOOPS_TOKEN_REQUEST|default:''|escape:'url'}>" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"><img src="images/no.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"></a>
                         <{/if}>
-                        <span class="badge badge-info bg-info"><{$b.bid}></span>
+                        <span class="badge bg-info"><{$b.bid}></span>
                         <{$b.clean_title|escape:'html'}>
                         <{$b.tag}>
                         <{$b.pic}>

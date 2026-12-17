@@ -35,5 +35,8 @@ function xoops_module_update_tad_blocks($module, $old_version)
     // 修改資料庫編碼為 utf8mb4_general_ci 並將引擎改為 InnoDB
     $res3 = Update::fix_innoDB_utf8mb4_general_ci();
 
-    return $res1 && $res2 && $res3;
+    // 調整 tad_blocks.bid 型別並加上 uid 索引
+    $res4 = Update::fix_tad_blocks_bid_and_uid_index();
+
+    return $res1 && $res2 && $res3 && $res4;
 }

@@ -74,7 +74,7 @@ function mk_content($bid, $TDC)
     } elseif ($show_type == 'ol') {
         $content = '<ol id="tad_block_link_' . $bid . '" style="list-style-position:inside;">';
     } elseif ($show_type == 'table') {
-        $content = '<table id="tad_block_link_' . $bid . '" class="table table-bordered table-condensed table-hover">';
+        $content = '<table id="tad_block_link_' . $bid . '" class="table table-bordered table-sm table-hover">';
     } elseif ($show_type == 'none' || $show_type == 'image') {
         $content = '';
     } else {
@@ -108,7 +108,7 @@ function mk_content($bid, $TDC)
         }
 
         if ($show_type == 'image') {
-            $icon = !empty($TDC['img_url'][$key]) ? '<img src="' . $TDC['img_url'][$key] . '" alt="點擊圖示連至：' . $text . '" class="img-fluid img-responsive" style="' . $img_css . '">' : '';
+            $icon = !empty($TDC['img_url'][$key]) ? '<img src="' . $TDC['img_url'][$key] . '" alt="點擊圖示連至：' . $text . '" class="img-fluid" style="' . $img_css . '">' : '';
         } else {
             $icon = !empty($TDC['img_url'][$key]) ? '<img src="' . $TDC['img_url'][$key] . '" alt="" class="icon" style="margin-right: 0.25rem;' . $width . $img_css . '">' : '';
         }

@@ -46,8 +46,8 @@ function mk_content($bid, $TDC)
     $iframe_ratios4 = str_replace('x', 'by', $iframe_ratios5);
 
     $content = <<<"EOD"
-<div id="tad_block_iframe_{$bid}" class="embed-responsive embed-responsive-$iframe_ratios4 ratio ratio-$iframe_ratios5">
-    <iframe title="$title" class="embed-responsive-item" src="{$iframe_url}" allowfullscreen></iframe>
+<div id="tad_block_iframe_{$bid}" class="ratio ratio-$iframe_ratios5">
+    <iframe title="$title" src="{$iframe_url}" allowfullscreen></iframe>
 </div>
 EOD;
 

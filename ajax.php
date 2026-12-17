@@ -7,10 +7,13 @@ use XoopsModules\Tad_blocks\Tools;
 
 /*-----------引入檔案區--------------*/
 require_once __DIR__ . '/header.php';
-if (!$tad_blocks_adm) {
-    redirect_header('index.php', 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+if (!$xoopsUser) {
+    if (Request::getString('op') === 'change_newblock') {
+        redirect_header('index.php', 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+    }
+    http_response_code(403);
+    die(_MD_TAD_BLOCKS_NO_PERMISSION);
 }
-header('HTTP/1.1 200 OK');
 $xoopsLogger->activated = false;
 /*-----------執行動作判斷區----------*/
 $op        = Request::getString('op');
@@ -30,43 +33,68 @@ $data_sort = Request::getInt('data_sort');
 switch ($op) {
 
     case "del_data":
+        require_ajax_post_and_token();
+        if ($col_name !== 'bid' || (!$tad_blocks_adm && !is_block_owner($col_sn))) {
+            http_response_code(403);
+            die(_MD_TAD_BLOCKS_NO_PERMISSION);
+        }
         del_data($col_name, $col_sn, $data_sort);
         exit;
 
     case "update_newblock":
+        require_ajax_admin();
+        require_ajax_post_and_token();
         Tools::update_newblock($bid, $side, $weight);
         exit;
 
     case "change_block_module_link":
+        require_ajax_admin();
+        require_ajax_post_and_token();
         Tools::change_block_module_link($bid, $module_id);
         exit;
 
     case "change_newblock":
-        // 透過連結只允許切換顯示狀態
-        if ($col !== 'visible') {
-            redirect_header('blocks.php', 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+        // 透過連結只允許切換顯示狀態，且須驗證 token 與權限（管理員或該區塊擁有者）
+        if (!$GLOBALS['xoopsSecurity']->check(false)) {
+            redirect_header($_SERVER['HTTP_REFERER'] ?? 'index.php', 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+        }
+        if ($col !== 'visible' || (!$tad_blocks_adm && !is_block_owner($bid))) {
+            redirect_header($_SERVER['HTTP_REFERER'] ?? 'index.php', 3, _MD_TAD_BLOCKS_NO_PERMISSION);
         }
         Tools::change_newblock($bid, 'visible', (int) $val ? 1 : 0);
-        header('location: ' . ($_SERVER['HTTP_REFERER'] ?? 'blocks.php'));
+        header('location: ' . ($_SERVER['HTTP_REFERER'] ?? 'index.php'));
         exit;
 
     case "visible":
+        require_ajax_admin();
+        require_ajax_post_and_token();
         Tools::change_newblock($bid, 'visible', 1);
         exit;
 
     case "invisible":
+        require_ajax_admin();
+        require_ajax_post_and_token();
         Tools::change_newblock($bid, 'visible', 0);
         exit;
 
     case "update_title":
+        require_ajax_admin();
+        require_ajax_post_and_token();
         update_title($bid, $title, $tag, $link_url);
         exit;
 
     case "setting_form":
+        require_ajax_admin();
         $form = setting_form($bid);
         die($form);
 
     case "save_sort":
+        require_ajax_post_and_token();
+        $sort_bid = Request::getInt('bid', 0, 'POST');
+        if (!$tad_blocks_adm && !is_block_owner($sort_bid)) {
+            http_response_code(403);
+            die(_MD_TAD_BLOCKS_NO_PERMISSION);
+        }
         save_sort();
         exit;
 
@@ -75,6 +103,48 @@ switch ($op) {
 /*-----------秀出結果區--------------*/
 
 /*-----------功能函數區--------------*/
+
+/**
+ * 確認是否為管理員，否則回傳 403
+ */
+function require_ajax_admin()
+{
+    global $tad_blocks_adm;
+    if (!$tad_blocks_adm) {
+        http_response_code(403);
+        die(_MD_TAD_BLOCKS_NO_PERMISSION);
+    }
+}
+
+/**
+ * 驗證 POST 請求與 XOOPS CSRF token（不清除 token 以支援同頁多次 AJAX 操作）
+ */
+function require_ajax_post_and_token()
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !$GLOBALS['xoopsSecurity']->check(false)) {
+        http_response_code(403);
+        die(_MD_TAD_BLOCKS_NO_PERMISSION);
+    }
+}
+
+/**
+ * 檢查目前登入者是否具備建立自訂區塊權限且為指定區塊擁有者
+ */
+function is_block_owner($bid)
+{
+    global $xoopsDB, $xoopsUser;
+    $bid = (int) $bid;
+    if ($bid <= 0 || !$xoopsUser || !Utility::power_chk('tad_blocks', 1)) {
+        return false;
+    }
+    $sql    = 'SELECT `uid` FROM `' . $xoopsDB->prefix('tad_blocks') . '` WHERE `bid` = ?';
+    $result = Utility::query($sql, 'i', [$bid]);
+    if (!$result) {
+        return false;
+    }
+    $row = $xoopsDB->fetchArray($result);
+    return $row && (int) $row['uid'] === (int) $xoopsUser->uid();
+}
 
 function setting_form($bid)
 {
@@ -124,8 +194,9 @@ function setting_form($bid)
     $img    = _MD_TAD_BLOCKS_TITLE_IMG;
     $icon   = _MD_TAD_BLOCKS_TITLE_ICON;
     $link   = _MD_TAD_BLOCKS_TITLE_LINK;
-    $upload = _MD_TAD_BLOCKS_UPLOAD_PIC;
-    $help   = _MD_TAD_BLOCKS_LOGO_HELP;
+    $upload     = _MD_TAD_BLOCKS_UPLOAD_PIC;
+    $help       = _MD_TAD_BLOCKS_LOGO_HELP;
+    $token_html = $GLOBALS['xoopsSecurity']->getTokenHTML();
 
     $form = <<<"EOD"
 $jquery
@@ -145,6 +216,7 @@ $jquery
     <input type="text" name="link_url" id="link"  placeholder="http://" $display_link>
     <input type="file" name="tag2" id="file" placeholder="$upload" $display_file>
     <input type="hidden" name="bid" value="$bid">
+    $token_html
     <button type="submit" name="op" value="update_title">$save</button>
     <div id="help" $display_help>$help</div>
 </form>
@@ -216,8 +288,14 @@ function update_title($bid, $title = '', $need_tag = '', $link_url = '')
 function save_sort()
 {
     global $xoopsDB;
-    $bid = (int) $_POST['bid'];
-    foreach ($_POST['col'] as $col) {
+    $bid   = Request::getInt('bid', 0, 'POST');
+    $cols  = Request::getArray('col', [], 'POST');
+    $forms = Request::getArray('form', [], 'POST');
+    if ($bid <= 0 || empty($cols) || empty($forms)) {
+        http_response_code(400);
+        die(_TAD_SORT_FAIL);
+    }
+    foreach ($cols as $col) {
         // Move the rows to a temporary range first so existing sort values cannot collide.
         $sql = 'UPDATE `' . $xoopsDB->prefix('tad_blocks_data_center') . '` SET `data_sort`= `data_sort` + 10000000 WHERE `col_name`=? AND `col_sn`=? AND `data_name`=?';
         Utility::query($sql, 'sis', ['bid', $bid, $col]) or die(_TAD_SORT_FAIL . ' (' . date('Y-m-d H:i:s') . ')' . $sql);
@@ -228,9 +306,9 @@ function save_sort()
     }
 
     $sort = 1;
-    foreach ($_POST['form'] as $item) {
+    foreach ($forms as $item) {
         $old_sort = (int) str_replace('data', '', $item) + 10000;
-        foreach ($_POST['col'] as $col) {
+        foreach ($cols as $col) {
             $sql = 'UPDATE `' . $xoopsDB->prefix('tad_blocks_data_center') . '` SET `data_sort`=? WHERE `col_name`=? AND `col_sn`=? AND `data_name`=? AND `data_sort`=?';
             Utility::query($sql, 'isisi', [$sort, 'bid', $bid, $col, $old_sort]) or die(_TAD_SORT_FAIL . ' (' . date('Y-m-d H:i:s') . ')' . $sql);
 

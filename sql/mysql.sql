@@ -1,10 +1,11 @@
 
 CREATE TABLE `tad_blocks` (
-  `bid` smallint(6) unsigned NOT NULL COMMENT '區塊編號',
+  `bid` mediumint(8) unsigned NOT NULL COMMENT '區塊編號',
   `type` varchar(255) NOT NULL DEFAULT '' COMMENT '區塊類型',
   `uid` mediumint(9) unsigned NOT NULL DEFAULT 0 COMMENT '使用者',
   `create_date` datetime NOT NULL COMMENT '日期',
-  PRIMARY KEY (`bid`)
+  PRIMARY KEY (`bid`),
+  KEY `uid` (`uid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 

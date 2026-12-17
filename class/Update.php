@@ -163,4 +163,48 @@ class Update
 
         return true;
     }
+
+    // 調整 tad_blocks.bid 為 mediumint(8) unsigned（與 newblocks.bid 一致）並加上 uid 索引
+    public static function fix_tad_blocks_bid_and_uid_index()
+    {
+        global $xoopsDB;
+
+        $table = $xoopsDB->prefix('tad_blocks');
+
+        // 檢查資料表是否存在
+        $check  = "SHOW TABLES LIKE '{$table}'";
+        $result = $xoopsDB->queryF($check);
+        if (!$result || $xoopsDB->getRowsNum($result) === 0) {
+            return true;
+        }
+
+        // 1. 檢查 bid 欄位型別，若為 smallint 則改為 mediumint(8) unsigned
+        $sql = "SELECT DATA_TYPE
+                FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE TABLE_SCHEMA = DATABASE()
+                AND TABLE_NAME = '{$table}'
+                AND COLUMN_NAME = 'bid'";
+        $result = $xoopsDB->queryF($sql);
+        if ($result) {
+            list($dataType) = $xoopsDB->fetchRow($result);
+            if (strtolower((string) $dataType) !== 'mediumint') {
+                $alter = "ALTER TABLE `{$table}` MODIFY COLUMN `bid` mediumint(8) unsigned NOT NULL COMMENT '區塊編號'";
+                if (!$xoopsDB->queryF($alter)) {
+                    return false;
+                }
+            }
+        }
+
+        // 2. 檢查 uid 索引是否存在
+        $sql    = "SHOW INDEX FROM `{$table}` WHERE Key_name = 'uid'";
+        $result = $xoopsDB->queryF($sql);
+        if ($result && $xoopsDB->getRowsNum($result) === 0) {
+            $alter = "ALTER TABLE `{$table}` ADD INDEX `uid` (`uid`)";
+            if (!$xoopsDB->queryF($alter)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

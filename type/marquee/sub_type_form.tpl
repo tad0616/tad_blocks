@@ -32,7 +32,7 @@
             <button type="button" id="remove_me" class="btn btn-sm btn-danger" ><i class="fa fa-trash" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></button>
         </td>
         <td>
-            <input type="text" id="TDC[content]" class="form-control" placeholder="<{$smarty.const._MARQUEE_ADD_CONTENT}>">
+            <input type="text" data-name="TDC[content]" id="content" class="form-control" placeholder="<{$smarty.const._MARQUEE_ADD_CONTENT}>">
         </td>
         <td>
             <input type="text" data-name="TDC[url]" id="url" class="form-control" placeholder="<{$smarty.const._MARQUEE_ADD_URL}>">
@@ -46,7 +46,7 @@
     </tr>
 </table>
 
-<div class="text-right text-end">
+<div class="text-end">
     <a href="#xoops_contents" id="add_form" class="btn btn-success"><{$smarty.const._MD_TAD_ADD_ONE}></a>
 </div>
 
@@ -69,7 +69,7 @@
     </div>
     <div class="my-1">
         <{$smarty.const._MARQUEE_BORDER_SIZE}>
-        <input type="number" name="TDC[border_size]]" id="border_size" value="<{$border_size|default:''}>" class="my-input"> px
+        <input type="number" name="TDC[border_size]" id="border_size" value="<{$border_size|default:''}>" class="my-input"> px
     </div>
     <div class="my-1">
         <{$smarty.const._MARQUEE_BORDER_TYPE}>
@@ -98,7 +98,7 @@
                 var $sortable = $(this);
                 $sortable.sortable('disable');
                 var order = $sortable.sortable('serialize');
-                order = order + '&col[]=content&col[]=url&col[]=target&op=save_sort&bid=<{$bid|default:''}>';
+                order = order + '&col[]=content&col[]=url&col[]=target&op=save_sort&bid=<{$bid|default:''}>&XOOPS_TOKEN_REQUEST=' + encodeURIComponent('<{$XOOPS_TOKEN_REQUEST|default:''|escape:'javascript'}>');
                 console.log(order);
                 $.post('ajax.php', order, function(theResponse){
                     $('#save_msg').html(theResponse);
@@ -146,7 +146,8 @@
                     op: "del_data",
                     col_name: "bid",
                     data_sort: id,
-                    col_sn: <{$bid|default:0}>
+                    col_sn: <{$bid|default:0}>,
+                    XOOPS_TOKEN_REQUEST: "<{$XOOPS_TOKEN_REQUEST|default:''|escape:'javascript'}>"
                 }
             ).done(function(err) {
                 if (err) {
@@ -168,9 +169,10 @@
         //複製一份IP設定表單
         $("#new_form").append($("#form_data").clone().prop("id","form_data" + form_index));
 
-        $("#form_data" + form_index + "  input").each(function(){
-            $(this).prop("name",$(this).prop("id") + "[" + form_index+"]");
-            $(this).prop("id",$(this).prop("id") + form_index);
+        $("#form_data" + form_index + " input, #form_data" + form_index + " select").each(function(){
+            var fieldName = $(this).data("name") || $(this).prop("id");
+            $(this).prop("name", fieldName + "[" + form_index + "]");
+            $(this).prop("id", $(this).prop("id") + form_index);
         });
 
         $("#form_data" + form_index + "  button").each(function(){

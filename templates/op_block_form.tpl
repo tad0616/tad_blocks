@@ -5,9 +5,9 @@
         <h3>
             <{if $bid|default:false}>
                 <{if $visible=='1'}>
-                    <a href="ajax.php?op=change_newblock&bid=<{$bid|default:''}>&col=visible&val=0" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"><img src="images/yes.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"></a>
+                    <a href="ajax.php?op=change_newblock&bid=<{$bid|default:''}>&col=visible&val=0&XOOPS_TOKEN_REQUEST=<{$XOOPS_TOKEN_REQUEST|default:''|escape:'url'}>" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"><img src="images/yes.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_UNABLE}>"></a>
                 <{else}>
-                    <a href="ajax.php?op=change_newblock&bid=<{$bid|default:''}>&col=visible&val=1" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"><img src="images/no.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"></a>
+                    <a href="ajax.php?op=change_newblock&bid=<{$bid|default:''}>&col=visible&val=1&XOOPS_TOKEN_REQUEST=<{$XOOPS_TOKEN_REQUEST|default:''|escape:'url'}>" aria-label="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"><img src="images/no.gif" alt="<{$smarty.const._MD_TAD_BLOCKS_TO_ENABLE}>"></a>
                 <{/if}>
 
                 <{$smarty.const._MD_TAD_BLOCKS_MODIFY}>
@@ -23,15 +23,13 @@
 
             <{/if}>
         </h3>
-        <div class="form-group mb-3">
+        <div class="mb-3">
             <div class="input-group">
-                <div class="input-group-prepend input-group-addon">
-                    <label class="input-group-text" for="title"><{$smarty.const._MD_TAD_BLOCKS_TITLE}></label>
-                </div>
+                <label class="input-group-text" for="title"><{$smarty.const._MD_TAD_BLOCKS_TITLE}></label>
                 <input type="text" class="form-control" name="TDC[title]" id="title" placeholder="<{$smarty.const._MD_TAD_BLOCKS_ADD_TITLE}>" value="<{if $title|default:false}><{$title|default:''|escape:'html'}><{else}><{$default.title|default:''|escape:'html'}><{/if}>">
             </div>
         </div>
-        <div class="form-group">
+        <div class="mb-3">
             <{if $type|default:false}>
                 <{include file="$xoops_rootpath/modules/tad_blocks/type/`$type`/sub_type_form.tpl"}>
             <{else}>
@@ -53,7 +51,7 @@
                 <input class="form-control" type="number" name="TDC[weight]" id="weight" value="<{$weight|default:''}>">
 
                 <h4 class="mt-3"><{$smarty.const._MD_TAD_BLOCKS_DISPLAY}></h4>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="form-check">
                         <label class="form-check-label">
                             <input type="radio" class="form-check-input" name="TDC[display]" id="display_all" value="0" <{if $display!=-1}>checked<{/if}>>

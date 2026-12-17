@@ -1,6 +1,6 @@
 
 <!-- 批次匯入 -->
- <div class="text-right text-end my-2">
+ <div class="text-end my-2">
     <button type="button" id="toggle_batch_import" class="btn btn-warning">
         <i class="fa fa-upload" aria-hidden="true"></i> 批次匯入
     </button>
@@ -9,7 +9,7 @@
 
 <div id="batch_import" class="disabled-section" style="display: none;">
     <link rel="stylesheet" href="css/check_url.css">
-    <div class="form-group">
+    <div class="mb-3">
         <label class="form-label">直接從網頁複製連結並貼到這裡（支援 HTML 格式），貼上後按下方的分析連結按鈕即可</label>
         <{$editor}>
     </div>

@@ -107,7 +107,7 @@ EOD;
         }
 
         $content .= <<<"EOD"
-<div id="tad_block_menu_{$bid}" class="img-fluid img-responsive">
+<div id="tad_block_menu_{$bid}" class="img-fluid">
     <a href="$url" class="a_link" target="{$target}" {$title}>
         <div class="R_menu_bg">
             <div class="R_menu_bot" style="background-color: {$m_color}">

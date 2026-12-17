@@ -44,8 +44,8 @@ function mk_content($bid, $TDC)
     $youtube_ratios5 = $TDC['youtube_ratios'];
     $youtube_ratios4 = str_replace('x', 'by', $youtube_ratios5);
     $content = <<<"EOD"
-<div id="tad_block_youtube_{$bid}" class="embed-responsive embed-responsive-{$youtube_ratios4} ratio ratio-{$youtube_ratios5}">
-    <iframe title="$title" class="embed-responsive-item" src="https://www.youtube.com/embed/{$youtube_id}" allowfullscreen></iframe>
+<div id="tad_block_youtube_{$bid}" class="ratio ratio-{$youtube_ratios5}">
+    <iframe title="$title" src="https://www.youtube.com/embed/{$youtube_id}" allowfullscreen></iframe>
 </div>
 EOD;
 

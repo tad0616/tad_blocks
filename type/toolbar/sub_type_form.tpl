@@ -60,7 +60,7 @@
     </tr>
 </table>
 
-<div class="text-right text-end">
+<div class="text-end">
     <a href="#xoops_contents" id="add_form" class="btn btn-success"><{$smarty.const._MD_TAD_ADD_ONE}></a>
 </div>
 
@@ -120,7 +120,7 @@
                 var $sortable = $(this);
                 $sortable.sortable('disable');
                 var order = $sortable.sortable('serialize');
-                order = order + '&col[]=img_url&col[]=url&col[]=text&col[]=target&op=save_sort&bid=<{$bid|default:''}>';
+                order = order + '&col[]=img_url&col[]=url&col[]=text&col[]=target&op=save_sort&bid=<{$bid|default:''}>&XOOPS_TOKEN_REQUEST=' + encodeURIComponent('<{$XOOPS_TOKEN_REQUEST|default:''|escape:'javascript'}>');
                 console.log(order);
                 $.post('ajax.php', order, function(theResponse){
                     $('#save_msg').html(theResponse);
@@ -170,7 +170,8 @@
                     op: "del_data",
                     col_name: "bid",
                     data_sort: id,
-                    col_sn: <{$bid|default:0}>
+                    col_sn: <{$bid|default:0}>,
+                    XOOPS_TOKEN_REQUEST: "<{$XOOPS_TOKEN_REQUEST|default:''|escape:'javascript'}>"
                 }
             ).done(function(err) {
                 if (err) {
@@ -202,7 +203,7 @@
         //複製一份IP設定表單
         $("#new_form").append($("#form_data").clone().prop("id","form_data" + form_index));
 
-        $("#form_data" + form_index + "  input").each(function(){
+        $("#form_data" + form_index + " input, #form_data" + form_index + " select").each(function(){
             $(this).prop("name",$(this).data("name") + "[" + form_index+"]");
             $(this).prop("id",$(this).prop("id") + form_index);
             $(this).data("id", form_index);

@@ -65,9 +65,9 @@ switch ($op) {
         Utility::xoops_security_check();
         block_save($type, $TDC, $bid, $bbid, $old_display);
         if ($bid) {
-            redirect_header($_SERVER['HTTP_REFERER'] ?? $_SERVER['PHP_SELF'], 3, "已成功執行！");
+            redirect_header($_SERVER['HTTP_REFERER'] ?? $_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_SAVED);
         } else {
-            redirect_header($_SERVER['PHP_SELF'], 3, "已成功新增！");
+            redirect_header($_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_ADDED);
         }
         exit;
         // redirect_header($_SERVER['HTTP_REFERER'], 3, "已成功執行！");
@@ -130,7 +130,7 @@ function my_blocks()
         foreach ($tags as $tag) {
             $start = strpos((string) $all['title'], "[$tag]");
             if ($start !== false) {
-                $all['tag']         = "<span class='badge badge-success bg-success'>$tag</span>";
+                $all['tag']         = "<span class='badge bg-success'>$tag</span>";
                 $all['clean_title'] = substr($all['title'], 0, $start);
                 if (in_array($tag, $show_file)) {
                     $start      = $start + strlen("[$tag]");
@@ -150,6 +150,7 @@ function my_blocks()
         $SweetAlert2->setVar('method', 'post');
         $XOOPS_TOKEN_REQUEST = $GLOBALS['xoopsSecurity']->createToken();
         $SweetAlert2->render("block_del", "index.php?op=block_del&XOOPS_TOKEN_REQUEST={$XOOPS_TOKEN_REQUEST}&bid=", 'bid');
+        $xoopsTpl->assign('XOOPS_TOKEN_REQUEST', $XOOPS_TOKEN_REQUEST);
         $xoopsTpl->assign('position_arr', $position_arr);
         $xoopsTpl->assign('my_blocks', $my_blocks);
     }
@@ -222,9 +223,13 @@ function block_form($type = '', $bid = 0, $bbid = 0)
             $weight = 0;
         }
 
-        // 只接受 type/ 目錄下實際存在的類型
+        // 只接受 type/ 目錄下實際存在的類型；非管理員停用 embed 類型
         if (!is_valid_block_type($type)) {
             $type = '';
+        }
+        if (!$tad_blocks_adm && $type === 'embed') {
+            redirect_header(XOOPS_URL, 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+            exit;
         }
 
         if ($type) {
@@ -256,7 +261,11 @@ function block_form($type = '', $bid = 0, $bbid = 0)
         $sel_grp = new \XoopsFormSelectGroup('groups', "TDC[groups]", true, $groups, 6, true);
         $xoopsTpl->assign('sel_grp', $sel_grp->render());
 
-        $xoopsTpl->assign('type_arr', $type_arr);
+        $form_type_arr = $type_arr;
+        if (!$tad_blocks_adm) {
+            unset($form_type_arr['embed']);
+        }
+        $xoopsTpl->assign('type_arr', $form_type_arr);
 
         tad_themes_setup();
     }
@@ -321,7 +330,7 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
 {
     global $xoopsDB, $xoopsUser, $tags, $tad_blocks_adm;
     $type = Utility::check_string($type);
-    if (!is_valid_block_type($type)) {
+    if (!is_valid_block_type($type) || (!$tad_blocks_adm && $type === 'embed')) {
         redirect_header($_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_NO_PERMISSION);
         exit;
     }
@@ -406,13 +415,14 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
 
     if (!empty($type)) {
         require __DIR__ . "/type/{$type}/func.php";
-        $content = mk_content($bid, $TDC);
+        $content = empty($bid) ? '' : mk_content($bid, $TDC);
 
     } else {
-        $content = $TDC['content'];
-    }
-
-    if (empty($type)) {
+        $content = (string) ($TDC['content'] ?? '');
+        if (!$tad_blocks_adm) {
+            $content        = purify_block_html($content);
+            $TDC['content'] = $content;
+        }
         $content = AccessibilityFixer::of($content);
     }
     $last_modified = time();
@@ -425,6 +435,12 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
         $bid = $xoopsDB->getInsertId();
 
         if ($bid) {
+            // 新增區塊取得正式 bid 後再產生內容，避免區塊內元素 id 出現 _0
+            if (!empty($type)) {
+                $content = mk_content($bid, $TDC);
+                $sql     = 'UPDATE `' . $xoopsDB->prefix('newblocks') . '` SET `content`=? WHERE `bid`=?';
+                Utility::query($sql, 'si', [$content, $bid]) or Utility::web_error($sql);
+            }
             // 新增區塊顯示方式
             $sql = 'REPLACE INTO `' . $xoopsDB->prefix('block_module_link') . '` (`block_id`, `module_id`) VALUES (?, ?)';
             Utility::query($sql, 'ii', [$bid, $display]) or Utility::web_error($sql);
@@ -537,8 +553,18 @@ function block_del($bid = '')
 {
     global $xoopsDB, $xoopsUser, $tad_blocks_adm;
 
-    $module_dirname = 'tad_blocks';
-    $uid            = $xoopsUser ? $xoopsUser->uid() : 0;
+    $uid = $xoopsUser ? (int) $xoopsUser->uid() : 0;
+
+    // 先確認區塊存在且為管理員或擁有者，避免非擁有者誤觸系統錯誤頁
+    if (!$tad_blocks_adm) {
+        $sql    = 'SELECT `uid` FROM `' . $xoopsDB->prefix('tad_blocks') . '` WHERE `bid`=?';
+        $result = Utility::query($sql, 'i', [$bid]);
+        $owner  = $result ? $xoopsDB->fetchArray($result) : false;
+        if (!$owner || (int) $owner['uid'] !== $uid) {
+            redirect_header(XOOPS_URL, 3, _MD_TAD_BLOCKS_NO_PERMISSION);
+            exit;
+        }
+    }
 
     $and_uid = $tad_blocks_adm ? '' : "AND `uid`={$uid}";
 

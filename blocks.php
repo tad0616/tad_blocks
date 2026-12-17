@@ -119,8 +119,9 @@ function all_blocks()
     $xoopsTpl->assign('all_blocks', $all_blocks);
     Utility::get_jquery(true);
 
-    // 標題圖片設定表單的 token
+    // 標題圖片設定表單的 token，以及 AJAX 操作共用的 CSRF token
     Utility::token_form();
+    $xoopsTpl->assign('XOOPS_TOKEN_REQUEST', $GLOBALS['xoopsSecurity']->createToken());
 
     $FormValidator = new FormValidator('#myForm', true);
     $FormValidator->render();

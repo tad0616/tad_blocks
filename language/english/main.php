@@ -86,6 +86,8 @@ define('_MD_TAD_BLOCKS_PHP', 'PHP Type');
 define('_MD_TAD_BLOCKS_HTML', 'HTML Type');
 
 define('_MD_TAD_BLOCKS_CUSTOMIZED', 'Custom Blocks (HTML)');
+define('_MD_TAD_BLOCKS_SAVED', 'Saved successfully!');
+define('_MD_TAD_BLOCKS_ADDED', 'Added successfully!');
 
 $dir = XOOPS_ROOT_PATH . "/modules/tad_blocks/type/";
 if (is_dir($dir)) {

@@ -68,6 +68,43 @@ function is_valid_block_type($type = '')
     return false;
 }
 
+// 淨化非管理員送出的所見即所得 HTML（優先使用 HTMLPurifier，無則改用 Xmf\FilterInput 白名單）
+function purify_block_html($html = '')
+{
+    $html = (string) $html;
+    if ($html === '') {
+        return '';
+    }
+    if (class_exists('HTMLPurifier')) {
+        static $purifier = null;
+        if (null === $purifier) {
+            $config = \HTMLPurifier_Config::createDefault();
+            $config->set('Cache.DefinitionImpl', null);
+            $purifier = new \HTMLPurifier($config);
+        }
+        return $purifier->purify($html);
+    }
+    if (class_exists('Xmf\FilterInput')) {
+        $allowedTags = [
+            'p', 'br', 'div', 'span', 'a', 'img',
+            'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+            'ul', 'ol', 'li', 'dl', 'dt', 'dd',
+            'strong', 'b', 'em', 'i', 'u', 's', 'del', 'ins', 'sub', 'sup', 'small', 'mark',
+            'blockquote', 'pre', 'code', 'hr',
+            'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption',
+            'figure', 'figcaption',
+        ];
+        $allowedAttrs = [
+            'href', 'title', 'target', 'rel',
+            'src', 'alt', 'width', 'height',
+            'class', 'colspan', 'rowspan', 'scope',
+        ];
+        $filter = \Xmf\FilterInput::getInstance($allowedTags, $allowedAttrs, 0, 0, 1);
+        return (string) $filter->clean($html, 'HTML');
+    }
+    return strip_tags($html);
+}
+
 // tad_themes 的設定
 function tad_themes_setup()
 {
