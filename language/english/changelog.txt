@@ -1,3 +1,25 @@
+tad_blocks 3.9 (Released 2026-12-17)
+=================================================
+1. Fixed a security issue allowing unauthenticated file uploads
+2. Fixed a security issue allowing arbitrary block columns to be modified in block management
+3. Fixed potential XSS vulnerabilities caused by unescaped block titles
+4. Restricted batch import to http/https URLs and stripped HTML from titles
+5. Strengthened remote image download security checks and improved PHP 8.5 support
+6. Disabled module caching on the My Blocks page to prevent viewing other users' blocks
+7. Fixed extra backslashes when editing block titles inline
+8. Added CSRF security token to the block title image settings form
+9. Fixed output errors for PDF blocks and YouTube short URL blocks
+10. Fixed multiple PHP 8 undefined variable warnings
+11. Added CSRF security token protection across block management and editing actions
+12. Restricted embed-code blocks to administrators and sanitized WYSIWYG block content
+13. Allowed block owners to toggle visibility, reorder, and delete items on their own blocks
+14. Fixed an issue where the target field failed to save when adding a new item row
+15. Fixed array_keys() error when saving empty data in batch import; empty links are no longer saved
+16. Fixed missing titles for image-only links during analysis, and detected images are now downloaded and uploaded on save
+17. Migrated templates and output markup to Bootstrap 5
+18. Updated tad_blocks table bid column type and added uid index
+19. Redesigned frontend and backend UI with high-contrast pine-green palette and Bootstrap-Table
+
 tad_blocks 3.8 (Released 2026-10-30)
 =================================================
 1. Added security checks and CSRF tokens
