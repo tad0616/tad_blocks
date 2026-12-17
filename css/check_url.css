@@ -1,150 +1,161 @@
-#editor {
+/* 批次匯入連結分析樣式（松柏墨綠高對比） */
+.mod-tad-blocks #editor {
     width: 100%;
-    min-height: 12rem;
-    padding: 1rem;
-    border: 0.125rem solid #d1d5db;
+    min-height: 11rem;
+    padding: 0.875rem 1rem;
+    border: 1.5px solid var(--mod-border, #d5e2d8);
     border-radius: 0.5rem;
-    background: white;
+    background: #ffffff;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-#editor:focus {
+.mod-tad-blocks #editor:focus {
     outline: none;
-    border-color: #4f46e5;
+    border-color: var(--mod-primary, #14532d);
+    box-shadow: 0 0 0 0.2rem rgba(20, 83, 45, 0.16);
 }
 
-.help-text {
+.mod-tad-blocks .help-text {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: var(--mod-muted, #46534a);
     margin-top: 0.5rem;
 }
 
-.results {
-    margin-top: 1.5rem;
+.mod-tad-blocks .results {
+    margin-top: 1.25rem;
 }
 
-.results-header {
+.mod-tad-blocks .results-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.875rem;
 }
 
-.results-header h2 {
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: #1f2937;
+.mod-tad-blocks .results-header h3,
+.mod-tad-blocks .results-header h4 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--mod-primary, #14532d);
+    margin: 0;
 }
 
-.link-list {
+.mod-tad-blocks .link-list {
     max-height: 24rem;
     overflow-y: auto;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
-.link-item {
-    border: 0.0625rem solid #e5e7eb;
+.mod-tad-blocks .link-item {
+    background: #ffffff;
+    border: 1px solid var(--mod-border, #d5e2d8);
     border-radius: 0.5rem;
-    padding: 1rem;
-    margin-bottom: 0.75rem;
-    transition: box-shadow 0.2s;
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.625rem;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-.link-item:hover {
-    box-shadow: 0 0.25rem 0.375rem -0.0625rem rgba(0, 0, 0, 0.1);
+.mod-tad-blocks .link-item:hover {
+    border-color: var(--mod-primary, #14532d);
+    box-shadow: 0 2px 8px rgba(20, 83, 45, 0.1);
 }
 
-.link-content {
+.mod-tad-blocks .link-content {
     display: flex;
     gap: 0.75rem;
+    align-items: flex-start;
 }
 
-.link-logo {
+.mod-tad-blocks .link-logo {
     width: 3rem;
     height: 3rem;
     object-fit: cover;
-    border-radius: 0.25rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--mod-border, #d5e2d8);
     flex-shrink: 0;
 }
 
-.link-info {
+.mod-tad-blocks .link-info {
     flex: 1;
     min-width: 0;
 }
 
-.link-title {
+.mod-tad-blocks .link-title {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.25rem;
 }
 
-.link-title svg {
-    width: 1.25rem;
-    height: 1.25rem;
+.mod-tad-blocks .link-title svg {
+    width: 1.15rem;
+    height: 1.15rem;
     flex-shrink: 0;
 }
 
-.status-ok {
-    color: #16a34a;
+.mod-tad-blocks .status-ok {
+    color: #0f5132;
 }
 
-.status-error {
-    color: #dc2626;
+.mod-tad-blocks .status-error {
+    color: #8b0000;
 }
 
-.link-title span {
+.mod-tad-blocks .link-title span {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--mod-text, #1c241f);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.link-url {
+.mod-tad-blocks .link-url {
     font-size: 0.875rem;
-    color: #2563eb;
-    text-decoration: none;
+    color: #14532d;
+    text-decoration: underline;
     word-break: break-all;
     display: block;
     margin-bottom: 0.25rem;
 }
 
-.link-url:hover {
-    text-decoration: underline;
+.mod-tad-blocks .link-url:hover {
+    color: #0f3f22;
 }
 
-.link-status {
-    font-size: 0.75rem;
-    color: #6b7280;
+.mod-tad-blocks .link-status {
+    font-size: 0.8125rem;
+    color: var(--mod-muted, #46534a);
 }
 
-.json-preview {
+.mod-tad-blocks .json-preview {
     margin-top: 1rem;
 }
 
-.json-preview h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: #1f2937;
+.mod-tad-blocks .json-preview h3,
+.mod-tad-blocks .json-preview h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mod-primary, #14532d);
     margin-bottom: 0.5rem;
 }
 
-.json-code {
-    background: #1f2937;
-    color: #10b981;
-    padding: 1rem;
+.mod-tad-blocks .json-code {
+    background: #14221a;
+    color: #bbf7d0;
+    padding: 0.875rem 1rem;
     border-radius: 0.5rem;
+    border: 1px solid #243b2e;
     overflow-x: auto;
     max-height: 16rem;
     overflow-y: auto;
     font-size: 0.875rem;
-    font-family: 'Courier New', monospace;
+    font-family: Consolas, Monaco, "Courier New", monospace;
     white-space: pre;
 }
 
-.spinner {
+.mod-tad-blocks .spinner {
     animation: spin 1s linear infinite;
 }
 
@@ -158,6 +169,6 @@
     }
 }
 
-.hidden {
+.mod-tad-blocks .hidden {
     display: none;
 }

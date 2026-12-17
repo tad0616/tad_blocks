@@ -1,48 +1,50 @@
 <div id="save_msg"></div>
-<table class="table" id="new_form">
-    <tbody id="sort">
-        <{if $text|default:false}>
-            <{foreach from=$text key=i item=data}>
-                <tr id="form_data<{$i|default:''}>">
-                    <td style="width: 2.5rem;">
-                        <button type="button" id="<{$i|default:''}>" class="btn btn-sm btn-danger remove_me" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
-                    </td>
-                    <td style="width: 2rem;">
-                        <div id="demo_pic<{$i|default:''}>" style="width:2rem;height:2rem;border:0.0625rem solid #cfcfcf;background-image:url('<{$img_url.$i}>');background-size:cover;"></div>
-                    </td>
-                    <td style="width: 7.5rem;">
-                        <input type="file" name="img[<{$i|default:''}>]" id="img<{$i|default:''}>" data-id="<{$i|default:''}>" class="upload_img" style="width: 7.5rem;">
-                        <input type="hidden" name="TDC[img_url][<{$i|default:''}>]" id="img_url<{$i|default:''}>" value="<{$img_url.$i}>">
-                    </td>
-                    <td>
-                        <input type="text" name="TDC[url][<{$i|default:''}>]" id="url<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._TOOLBAR_ADD_URL}>" value="<{$url.$i}>">
-                    </td>
-                    <td>
-                        <input type="text" name="TDC[text][<{$i|default:''}>]" id="text<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._TOOLBAR_ADD_TEXT}>" value="<{$data|default:''}>">
-                    </td>
-                    <td>
-                        <select name="TDC[target][<{$i|default:''}>]" id="target<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
-                            <option value="_self" <{if $target.$i|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
-                            <option value="_blank" <{if $target.$i|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
-                        </select>
-                    </td>
-                </tr>
-            <{/foreach}>
-        <{/if}>
-    </tbody>
-</table>
+<div class="tb-item-table-wrap">
+    <table class="table tb-item-table" id="new_form">
+        <tbody id="sort">
+            <{if $text|default:false}>
+                <{foreach from=$text key=i item=data}>
+                    <tr id="form_data<{$i|default:''}>">
+                        <td style="width: 3rem;">
+                            <button type="button" id="<{$i|default:''}>" class="btn btn-sm btn-danger remove_me" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                        </td>
+                        <td style="width: 3rem;">
+                            <div id="demo_pic<{$i|default:''}>" class="tb-thumb-preview" style="background-image:url('<{$img_url.$i}>');"></div>
+                        </td>
+                        <td style="width: 8.5rem;">
+                            <input type="file" name="img[<{$i|default:''}>]" id="img<{$i|default:''}>" data-id="<{$i|default:''}>" class="upload_img form-control form-control-sm" style="width: 8rem;">
+                            <input type="hidden" name="TDC[img_url][<{$i|default:''}>]" id="img_url<{$i|default:''}>" value="<{$img_url.$i}>">
+                        </td>
+                        <td>
+                            <input type="text" name="TDC[url][<{$i|default:''}>]" id="url<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._TOOLBAR_ADD_URL}>" value="<{$url.$i}>">
+                        </td>
+                        <td>
+                            <input type="text" name="TDC[text][<{$i|default:''}>]" id="text<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._TOOLBAR_ADD_TEXT}>" value="<{$data|default:''}>">
+                        </td>
+                        <td style="width: 9rem;">
+                            <select name="TDC[target][<{$i|default:''}>]" id="target<{$i|default:''}>" class="form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
+                                <option value="_self" <{if $target.$i|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
+                                <option value="_blank" <{if $target.$i|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
+                            </select>
+                        </td>
+                    </tr>
+                <{/foreach}>
+            <{/if}>
+        </tbody>
+    </table>
+</div>
 
 <!--表單樣板-->
 <table style="display:none;">
     <tr id="form_data">
-        <td style="width: 2.5rem;">
-            <button type="button" data-name="remove_me" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
+        <td style="width: 3rem;">
+            <button type="button" data-name="remove_me" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
         </td>
-        <td style="width: 2rem;">
-            <div id="demo_pic" style="width:2rem;height:2rem;border:0.0625rem solid #cfcfcf;background-image:url('<{$default.img_url}>');background-size:cover;"></div>
+        <td style="width: 3rem;">
+            <div id="demo_pic" class="tb-thumb-preview" style="background-image:url('<{$default.img_url}>');"></div>
         </td>
-        <td style="width: 7.5rem;">
-            <input type="file" data-name="img" id="img" class="upload" style="width: 7.5rem;">
+        <td style="width: 8.5rem;">
+            <input type="file" data-name="img" id="img" class="upload form-control form-control-sm" style="width: 8rem;">
             <input type="hidden" data-name="TDC[img_url]" id="img_url">
         </td>
         <td>
@@ -51,8 +53,8 @@
         <td>
             <input type="text" data-name="TDC[text]" id="text" class="form-control" placeholder="<{$smarty.const._TOOLBAR_ADD_TEXT}>">
         </td>
-        <td>
-            <select data-name="TDC[target]" id="target" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
+        <td style="width: 9rem;">
+            <select data-name="TDC[target]" id="target" class="form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
                 <option value="_self" <{if $default.target|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
                 <option value="_blank" <{if $default.target|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
             </select>
@@ -60,54 +62,72 @@
     </tr>
 </table>
 
-<div class="text-end">
-    <a href="#xoops_contents" id="add_form" class="btn btn-success"><{$smarty.const._MD_TAD_ADD_ONE}></a>
+<div class="tb-subform-toolbar">
+    <a href="#xoops_contents" id="add_form" class="btn btn-success">
+        <i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._MD_TAD_ADD_ONE}>
+    </a>
 </div>
 
 
 <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_batch_import.tpl"}>
 
-<div class="alert alert-info my-4">
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_FONT_SIZE}>
-        <input type="number" name="TDC[font_size]" id="font_size" value="<{$font_size|default:''}>" class="my-input" style="width: 6rem"> px
+<div class="tb-panel my-4">
+    <div class="row g-3">
+        <div class="col-sm-6 col-md-4">
+            <label class="tb-option-label" for="font_size"><{$smarty.const._TOOLBAR_FONT_SIZE}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[font_size]" id="font_size" value="<{$font_size|default:''}>" class="form-control">
+                <span class="input-group-text">px</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <label class="tb-option-label" for="text_align"><{$smarty.const._TOOLBAR_TEXT_ALIGN}></label>
+            <select name="TDC[text_align]" id="text_align" class="form-select">
+                <option value="left" <{if $text_align=='left'}>selected<{/if}>><{$smarty.const._TOOLBAR_LEFT}></option>
+                <option value="center" <{if $text_align=='center'}>selected<{/if}>><{$smarty.const._TOOLBAR_CENTER}></option>
+                <option value="right" <{if $text_align=='right'}>selected<{/if}>><{$smarty.const._TOOLBAR_RIGHT}></option>
+            </select>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <label class="tb-option-label" for="hvr"><{$smarty.const._TOOLBAR_HVR}></label>
+            <select name="TDC[hvr]" id="hvr" class="form-select">
+                <option value="hvr-wobble-vertical" <{if $hvr=='hvr-wobble-vertical'}>selected<{/if}>>Wobble Vertical</option>
+                <option value="hvr-wobble-top" <{if $hvr=='hvr-wobble-top'}>selected<{/if}>>Wobble Top</option>
+                <option value="hvr-wobble-bottom" <{if $hvr=='hvr-wobble-bottom'}>selected<{/if}>>Wobble Bottom</option>
+                <option value="hvr-buzz-out" <{if $hvr=='hvr-buzz-out'}>selected<{/if}>>Buzz Out</option>
+                <option value="hvr-grow-shadow" <{if $hvr=='hvr-grow-shadow'}>selected<{/if}>>Grow Shadow</option>
+                <option value="hvr-float-shadow" <{if $hvr=='hvr-float-shadow'}>selected<{/if}>>Float Shadow</option>
+            </select>
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="tb-option-label" for="max_width"><{$smarty.const._TOOLBAR_MAX_WIDTH}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[max_width]" id="max_width" value="<{$max_width|default:''}>" class="form-control">
+                <span class="input-group-text">px</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="tb-option-label" for="text_height"><{$smarty.const._TOOLBAR_TEXT_HEIGHT}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[text_height]" id="text_height" value="<{$text_height|default:''}>" class="form-control">
+                <span class="input-group-text">rem</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="tb-option-label" for="img_width"><{$smarty.const._TOOLBAR_IMG_WIDTH}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[img_width]" id="img_width" value="<{$img_width|default:''}>" class="form-control">
+                <span class="input-group-text">px</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+            <label class="tb-option-label" for="img_height"><{$smarty.const._TOOLBAR_IMG_HEIGHT}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[img_height]" id="img_height" value="<{$img_height|default:''}>" class="form-control">
+                <span class="input-group-text">rem</span>
+            </div>
+        </div>
     </div>
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_TEXT_ALIGN}>
-        <select name="TDC[text_align]" id="text_align" class="my-input">
-            <option value="left" <{if $text_align=='left'}>selected<{/if}>><{$smarty.const._TOOLBAR_LEFT}></option>
-            <option value="center" <{if $text_align=='center'}>selected<{/if}>><{$smarty.const._TOOLBAR_CENTER}></option>
-            <option value="right" <{if $text_align=='right'}>selected<{/if}>><{$smarty.const._TOOLBAR_RIGHT}></option>
-        </select>
-    </div>
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_HVR}>
-        <select name="TDC[hvr]" id="hvr" class="my-input">
-            <option value="hvr-wobble-vertical" <{if $hvr=='hvr-wobble-vertical'}>selected<{/if}>>Wobble Vertical</option>
-            <option value="hvr-wobble-top" <{if $hvr=='hvr-wobble-top'}>selected<{/if}>>Wobble Top</option>
-            <option value="hvr-wobble-bottom" <{if $hvr=='hvr-wobble-bottom'}>selected<{/if}>>Wobble Bottom</option>
-            <option value="hvr-buzz-out" <{if $hvr=='hvr-buzz-out'}>selected<{/if}>>Buzz Out</option>
-            <option value="hvr-grow-shadow" <{if $hvr=='hvr-grow-shadow'}>selected<{/if}>>Grow Shadow</option>
-            <option value="hvr-float-shadow" <{if $hvr=='hvr-float-shadow'}>selected<{/if}>>Float Shadow</option>
-        </select>
-    </div>
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_MAX_WIDTH}>
-        <input type="number" name="TDC[max_width]" id="max_width" value="<{$max_width|default:''}>" class="my-input" style="width: 6rem"> px
-    </div>
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_TEXT_HEIGHT}>
-        <input type="number" name="TDC[text_height]" id="text_height" value="<{$text_height|default:''}>" class="my-input" style="width: 6rem"> rem
-    </div>
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_IMG_WIDTH}>
-        <input type="number" name="TDC[img_width]" id="img_width" value="<{$img_width|default:''}>" class="my-input" style="width: 6rem"> px
-    </div>
-    <div class="my-1">
-        <{$smarty.const._TOOLBAR_IMG_HEIGHT}>
-        <input type="number" name="TDC[img_height]" id="img_height" value="<{$img_height|default:''}>" class="my-input" style="width: 6rem"> rem
-    </div>
-
 </div>
 
 <script type="text/javascript" src="<{$xoops_url}>/modules/tadtools/jquery/jquery.upload.min.js"></script>

@@ -1,118 +1,813 @@
-table#block-position,
-table#footer-position {
-    border: 0.125rem solid gray;
+/* ==========================================================================
+   tad_blocks 模組專屬樣式（modern-clean + 松柏墨綠 WCAG AAA 高對比）
+   所有規則限定在 .mod-tad-blocks / .mod-tad-blocks-admin 命名空間內，不污染佈景
+   ========================================================================== */
+
+.mod-tad-blocks,
+.mod-tad-blocks-admin {
+    --mod-primary: #14532d;
+    --mod-primary-hover: #0f3f22;
+    --mod-primary-soft: #e7f2eb;
+    --mod-panel-bg: #f6f9f6;
+    --mod-surface: #ffffff;
+    --mod-border: #d5e2d8;
+    --mod-muted: #46534a;
+    --mod-text: #1c241f;
+    --mod-success: #0f5132;
+    --mod-warning: #ffc107;
+    --mod-warning-hover: #e0a800;
+    --mod-danger: #8b0000;
+    --mod-danger-hover: #6c0000;
+    --mod-hint: #7a2e0e;
+    --mod-radius: 0.5rem;
+    color: var(--mod-text);
 }
 
-table#block-position td,
-table#footer-position td {
-    border: 0.0625rem dotted #cfcfcf;
+/* ---------- 頁首工具列 ---------- */
+.mod-tad-blocks .tb-page-header,
+.mod-tad-blocks-admin .tb-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.mod-tad-blocks .tb-page-title-wrap,
+.mod-tad-blocks-admin .tb-page-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.mod-tad-blocks .tb-page-title,
+.mod-tad-blocks-admin .tb-page-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    line-height: 1.3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mod-tad-blocks .tb-page-subtitle,
+.mod-tad-blocks-admin .tb-page-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--mod-muted);
+}
+
+.mod-tad-blocks .tb-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mod-primary);
+    background-color: var(--mod-primary-soft);
+    border-radius: 999px;
+}
+
+/* ---------- 無外框淺色圓角面板 ---------- */
+.mod-tad-blocks .tb-panel,
+.mod-tad-blocks-admin .tb-panel {
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.mod-tad-blocks .tb-section-card {
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1.125rem 1.25rem;
+    height: 100%;
+}
+
+.mod-tad-blocks .tb-section-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    margin: 0 0 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* ---------- 按鈕：無障礙 44x44、垂直水平置中、AAA 高對比 ---------- */
+.mod-tad-blocks .btn,
+.mod-tad-blocks-admin .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    min-width: 44px;
+    line-height: 1.25;
+    font-weight: 600;
+    border-radius: 0.4375rem;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mod-tad-blocks .btn-sm,
+.mod-tad-blocks-admin .btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.mod-tad-blocks .btn-primary,
+.mod-tad-blocks-admin .btn-primary {
+    background-color: var(--mod-primary);
+    border-color: var(--mod-primary);
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks .btn-primary:hover,
+.mod-tad-blocks .btn-primary:focus-visible,
+.mod-tad-blocks-admin .btn-primary:hover,
+.mod-tad-blocks-admin .btn-primary:focus-visible {
+    background-color: var(--mod-primary-hover);
+    border-color: var(--mod-primary-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks .btn-danger,
+.mod-tad-blocks-admin .btn-danger {
+    background-color: var(--mod-danger);
+    border-color: var(--mod-danger);
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks .btn-danger:hover,
+.mod-tad-blocks .btn-danger:focus-visible,
+.mod-tad-blocks-admin .btn-danger:hover,
+.mod-tad-blocks-admin .btn-danger:focus-visible {
+    background-color: var(--mod-danger-hover);
+    border-color: var(--mod-danger-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks .btn-warning,
+.mod-tad-blocks-admin .btn-warning {
+    background-color: var(--mod-warning);
+    border-color: var(--mod-warning);
+    color: #1c241f !important;
+}
+
+.mod-tad-blocks .btn-warning:hover,
+.mod-tad-blocks .btn-warning:focus-visible,
+.mod-tad-blocks-admin .btn-warning:hover,
+.mod-tad-blocks-admin .btn-warning:focus-visible {
+    background-color: var(--mod-warning-hover);
+    border-color: var(--mod-warning-hover);
+    color: #1c241f !important;
+}
+
+.mod-tad-blocks .btn-outline-dark,
+.mod-tad-blocks .btn-outline-secondary,
+.mod-tad-blocks-admin .btn-outline-dark,
+.mod-tad-blocks-admin .btn-outline-secondary {
+    color: var(--mod-text) !important;
+    border-color: #6b7b70;
+    background-color: var(--mod-surface);
+}
+
+.mod-tad-blocks .btn-outline-dark:hover,
+.mod-tad-blocks .btn-outline-secondary:hover,
+.mod-tad-blocks-admin .btn-outline-dark:hover,
+.mod-tad-blocks-admin .btn-outline-secondary:hover {
+    background-color: var(--mod-primary-soft);
+    border-color: var(--mod-primary);
+    color: var(--mod-primary) !important;
+}
+
+.mod-tad-blocks .btn:focus-visible,
+.mod-tad-blocks-admin .btn:focus-visible,
+.mod-tad-blocks a:focus-visible,
+.mod-tad-blocks input:focus-visible,
+.mod-tad-blocks select:focus-visible {
+    outline: 3px solid var(--mod-primary);
+    outline-offset: 2px;
+}
+
+/* ---------- 徽章與狀態元件 ---------- */
+.mod-tad-blocks .tb-id-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    background-color: var(--mod-primary-soft);
+    border-radius: 0.375rem;
+}
+
+.mod-tad-blocks .tb-type-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mod-text);
+    background-color: var(--mod-panel-bg);
+    border: 1px solid var(--mod-border);
+    border-radius: 999px;
+}
+
+.mod-tad-blocks .tb-display-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.mod-tad-blocks .tb-display-pill--home {
+    color: var(--mod-hint);
+    background-color: #fdf1eb;
+}
+
+.mod-tad-blocks .tb-display-pill--all {
+    color: var(--mod-success);
+    background-color: var(--mod-primary-soft);
+}
+
+.mod-tad-blocks .tb-status-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.mod-tad-blocks .tb-status-toggle:hover {
+    background-color: var(--mod-primary-soft);
+}
+
+.mod-tad-blocks .tb-action-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.mod-tad-blocks .tb-title-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* ---------- Bootstrap-Table 清爽低框線樣式 ---------- */
+.mod-tad-blocks .bootstrap-table .fixed-table-toolbar {
+    margin-bottom: 0.5rem;
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-toolbar .search input {
+    min-height: 44px;
+    border-radius: 0.4375rem;
+    border-color: var(--mod-border);
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-container {
+    border: none;
+    border-radius: var(--mod-radius);
+    background-color: var(--mod-surface);
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-container .table,
+.mod-tad-blocks .tb-clean-table {
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-container .table thead th,
+.mod-tad-blocks .tb-clean-table thead th {
+    background-color: var(--mod-panel-bg);
+    color: var(--mod-primary);
+    font-weight: 700;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 2px solid var(--mod-border);
+    padding: 0.75rem 0.875rem;
+    vertical-align: middle;
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-container .table tbody td,
+.mod-tad-blocks .tb-clean-table tbody td {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px solid var(--mod-border);
+    padding: 0.75rem 0.875rem;
+    vertical-align: middle;
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-container .table tbody tr:hover td,
+.mod-tad-blocks .tb-clean-table tbody tr:hover td {
+    background-color: #f9fcf9;
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-pagination {
+    margin-top: 0.75rem;
+    color: var(--mod-muted);
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-pagination .page-item.active .page-link {
+    background-color: var(--mod-primary);
+    border-color: var(--mod-primary);
+    color: #ffffff;
+}
+
+.mod-tad-blocks .bootstrap-table .fixed-table-pagination .page-link {
+    color: var(--mod-primary);
+    min-height: 40px;
+    min-width: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- 區塊位置網格（blocks.php & block_form） ---------- */
+.mod-tad-blocks .tb-position-wrap {
+    overflow-x: auto;
+    border-radius: var(--mod-radius);
+}
+
+.mod-tad-blocks table#block-position,
+.mod-tad-blocks table#footer-position {
+    width: 100%;
+    border: 1px solid var(--mod-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--mod-radius);
+    overflow: hidden;
+}
+
+.mod-tad-blocks table#block-position td,
+.mod-tad-blocks table#footer-position td {
+    border: 1px dashed #c4d4c8;
     text-align: center;
     vertical-align: top;
+    padding: 0.375rem;
 }
 
-table#block-position td>label,
-table#footer-position td>label {
-    margin: 0.375rem auto;
-    font-size: 97%;
+.mod-tad-blocks table#block-position td > label,
+.mod-tad-blocks table#footer-position td > label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0.25rem auto;
+    padding: 0.5rem 0.375rem;
+    font-size: 0.875rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    min-height: 44px;
+    transition: background-color 0.15s ease;
 }
 
-.color-picker {
+.mod-tad-blocks table#block-position td > label:hover,
+.mod-tad-blocks table#footer-position td > label:hover {
+    background-color: rgba(20, 83, 45, 0.08);
+}
+
+.mod-tad-blocks .block_side {
+    background-color: rgba(20, 83, 45, 0.88);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.375rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.3125rem;
+}
+
+/* ---------- 區塊拖曳卡片（保留既有狀態 class 以相容 JS） ---------- */
+.mod-tad-blocks .b-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.55rem;
+    margin: 0.3125rem 0.125rem;
+    border-radius: 0.4375rem;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    cursor: move;
+    text-shadow: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mod-tad-blocks .b-item:hover {
+    box-shadow: 0 2px 6px rgba(15, 63, 34, 0.18);
+}
+
+.mod-tad-blocks .b-item img.change_visible,
+.mod-tad-blocks .b-item img.module_id {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.mod-tad-blocks .b-item a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem;
+    border-radius: 0.25rem;
+    background-color: rgba(255, 255, 255, 0.88);
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.mod-tad-blocks .b-item a:hover {
+    background-color: #ffffff;
+    transform: scale(1.06);
+}
+
+.mod-tad-blocks .b-item a img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.mod-tad-blocks .b-item .editable {
+    font-weight: 600;
+    margin-left: 0.2rem !important;
+    margin-right: auto !important;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+}
+
+/* 啟用中 - 模組區塊（深青藍，AAA 對比） */
+.mod-tad-blocks .visible_block {
+    color: #ffffff;
+    opacity: 1;
+    background: #1a3f7a;
+    border-left: 4px solid #93c5fd;
+}
+
+/* 啟用中 - 複製區塊（松柏墨綠，AAA 對比） */
+.mod-tad-blocks .visible_block.clone {
+    background: #14532d;
+    border-left-color: #86efac;
+}
+
+/* 啟用中 - 自訂 PHP（暖陶棕紅，AAA 對比） */
+.mod-tad-blocks .visible_block.php {
+    background: #7c2d12 !important;
+    border-left-color: #fdba74;
+}
+
+/* 啟用中 - 自訂 HTML（深酒紅，AAA 對比） */
+.mod-tad-blocks .visible_block.html {
+    background: #8b0000 !important;
+    border-left-color: #fca5a5;
+}
+
+/* 停用中區塊 */
+.mod-tad-blocks .invisible_block {
+    color: var(--mod-muted);
+    opacity: 0.9;
+    background: #f1f4f2;
+    border: 1px dashed #9fb1a5;
+    border-left: 4px solid #7d9184;
+}
+
+.mod-tad-blocks .invisible_block .editable {
+    border-bottom-color: rgba(70, 83, 74, 0.5);
+}
+
+.mod-tad-blocks .visible_block > .bt-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1c241f;
+    background-color: #fef08a;
+    padding: 0.05rem 0.35rem;
+    border-radius: 0.25rem;
+}
+
+.mod-tad-blocks .invisible_block > .bt-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    background-color: var(--mod-primary-soft);
+    padding: 0.05rem 0.35rem;
+    border-radius: 0.25rem;
+}
+
+.mod-tad-blocks .side-highlight {
+    background: #fef9c3;
+    border: 2px dashed var(--mod-primary);
+    border-radius: 0.4375rem;
+    height: 2.35rem;
+    margin: 0.25rem 0.125rem;
+}
+
+.mod-tad-blocks .droppable {
+    min-height: 2.5rem;
+    padding: 0.125rem;
+}
+
+/* ---------- 圖例列 ---------- */
+.mod-tad-blocks .tb-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.875rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    font-size: 0.875rem;
+    color: var(--mod-text);
+}
+
+.mod-tad-blocks .tb-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+}
+
+.mod-tad-blocks .tb-legend-dot {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.mod-tad-blocks .tb-legend-dot--module { background-color: #1a3f7a; }
+.mod-tad-blocks .tb-legend-dot--clone  { background-color: #14532d; }
+.mod-tad-blocks .tb-legend-dot--html   { background-color: #8b0000; }
+.mod-tad-blocks .tb-legend-dot--php    { background-color: #7c2d12; }
+
+/* ---------- 表單與工具元素 ---------- */
+.mod-tad-blocks .form-control,
+.mod-tad-blocks .form-select {
+    border-color: var(--mod-border);
+    border-radius: 0.4375rem;
+}
+
+.mod-tad-blocks .form-control:focus,
+.mod-tad-blocks .form-select:focus {
+    border-color: var(--mod-primary);
+    box-shadow: 0 0 0 0.2rem rgba(20, 83, 45, 0.18);
+}
+
+.mod-tad-blocks .input-group-text {
+    background-color: var(--mod-panel-bg);
+    border-color: var(--mod-border);
+    color: var(--mod-primary);
+    font-weight: 600;
+}
+
+.mod-tad-blocks .color-picker {
     width: 80%;
     display: inline-block;
 }
 
-.block_side {
-    background-color: rgba(0, 0, 0, 0.3);
-    color: white;
-    margin: 0rem;
-    padding: 0.25rem;
-
+.mod-tad-blocks #help {
+    color: var(--mod-hint);
+    font-size: 0.9375rem;
+    margin: 0.625rem 0;
 }
 
-.visible_block {
-    color: rgb(255, 255, 255);
-    padding: 0.25rem;
-    text-shadow:
-        0.0625rem 0.0625rem 0.125rem black,
-        0.0625rem -0.0625rem 0.125rem black,
-        -0.0625rem 0.0625rem 0.125rem black,
-        -0.0625rem -0.0625rem 0.125rem black;
-    font-size: 99%;
-    margin: 0.1875rem;
-    opacity: 1;
-    background: #6f93c2 url('../images/blue.gif');
-    border-radius: 0.3125rem;
-}
-
-.clone {
-    background: #6f93c2 url('../images/green.gif');
-}
-.php {
-    background: #6f93c2 url('../images/orange.gif') !important;
-}
-
-.html {
-    background: #6f93c2 url('../images/red.gif') !important;
-}
-
-.invisible_block {
-    color: rgb(71, 71, 71);
-    padding: 0.25rem;
-    text-shadow:
-        0.0625rem 0.0625rem 0.125rem white,
-        0.0625rem -0.0625rem 0.125rem white,
-        -0.0625rem 0.0625rem 0.125rem white,
-        -0.0625rem -0.0625rem 0.125rem white;
-    font-size: 99%;
-    margin: 0.1875rem;
-    opacity: 0.6;
-    background: none;
-    border-radius: 0.3125rem;
-}
-
-.tooltip-inner {
-    font-family: 'Microsoft JhengHei';
-    background-color: #3f0713;
-}
-
-.tooltip.bs-tooltip-top .arrow:before {
-    border-top-color: #3f0713 !important;
-}
-
-.side-highlight {
-    background: yellow;
-    border: 0.0625rem dashed #3f0713;
-    border-radius: 0.3125rem;
-    height: 1.875rem;
-}
-
-.droppable {
-    min-height: 1.875rem;
-}
-
-.visible_block>.bt-tag {
-    font-size: 97%;
-    color: yellow;
-}
-
-.invisible_block>.bt-tag {
-    font-size: 97%;
-    color: rgb(95, 48, 204);
-}
-
-#help {
-    color: rgb(129, 9, 49);
-    font-size: 99%;
-    margin: 0.625rem 0rem;
-}
-
-.position_title {
-    font-size: 0.75rem;
-    color: rgb(40, 39, 46);
+.mod-tad-blocks .position_title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--mod-text);
     display: block;
 }
 
-.color-picker {
-    width: 80%;
-    display: inline-block;
+.mod-tad-blocks .tb-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.75rem auto 1rem;
 }
+
+/* ---------- 後台權限設定頁 ---------- */
+.mod-tad-blocks-admin {
+    padding: 0.5rem 0.25rem;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap {
+    padding: 0.25rem 0;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap table {
+    border-collapse: collapse;
+    width: 100%;
+    border: none !important;
+    background: transparent !important;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap th,
+.mod-tad-blocks-admin .tb-perm-wrap td {
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--mod-border) !important;
+    padding: 0.75rem 0.875rem;
+    background: transparent !important;
+    vertical-align: middle;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap tr:last-child td {
+    border-bottom: none !important;
+    padding-top: 1rem;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap input[type="checkbox"] {
+    margin-right: 0.4rem;
+    vertical-align: middle;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap input[type="submit"],
+.mod-tad-blocks-admin .tb-perm-wrap input[type="reset"],
+.mod-tad-blocks-admin .tb-perm-wrap button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.4375rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap input[type="submit"],
+.mod-tad-blocks-admin .tb-perm-wrap input[type="submit"].btn,
+.mod-tad-blocks-admin .tb-perm-wrap button[type="submit"],
+.mod-tad-blocks-admin .tb-perm-wrap button[type="submit"].btn {
+    background-color: var(--mod-primary) !important;
+    border: 1px solid var(--mod-primary) !important;
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap input[type="submit"]:hover,
+.mod-tad-blocks-admin .tb-perm-wrap input[type="submit"].btn:hover,
+.mod-tad-blocks-admin .tb-perm-wrap button[type="submit"]:hover,
+.mod-tad-blocks-admin .tb-perm-wrap button[type="submit"].btn:hover {
+    background-color: var(--mod-primary-hover) !important;
+    border-color: var(--mod-primary-hover) !important;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap input[type="reset"],
+.mod-tad-blocks-admin .tb-perm-wrap input[type="reset"].btn,
+.mod-tad-blocks-admin .tb-perm-wrap button[type="reset"],
+.mod-tad-blocks-admin .tb-perm-wrap button[type="reset"].btn {
+    background-color: var(--mod-surface) !important;
+    border: 1px solid #6b7b70 !important;
+    color: var(--mod-text) !important;
+}
+
+.mod-tad-blocks-admin .tb-perm-wrap input[type="reset"]:hover,
+.mod-tad-blocks-admin .tb-perm-wrap input[type="reset"].btn:hover,
+.mod-tad-blocks-admin .tb-perm-wrap button[type="reset"]:hover,
+.mod-tad-blocks-admin .tb-perm-wrap button[type="reset"].btn:hover {
+    background-color: var(--mod-primary-soft) !important;
+    border-color: var(--mod-primary) !important;
+    color: var(--mod-primary) !important;
+}
+
+/* ---------- Tooltip（相容 Bootstrap 5） ---------- */
+.tooltip-inner {
+    background-color: #14532d;
+}
+
+/* ---------- 子表單共用元件（type/*/sub_type_form.tpl） ---------- */
+.mod-tad-blocks .btn-success {
+    background-color: var(--mod-success);
+    border-color: var(--mod-success);
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks .btn-success:hover,
+.mod-tad-blocks .btn-success:focus-visible {
+    background-color: var(--mod-primary-hover);
+    border-color: var(--mod-primary-hover);
+    color: #ffffff !important;
+}
+
+.mod-tad-blocks .tb-item-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--mod-radius);
+    background-color: var(--mod-surface);
+    margin-bottom: 0.75rem;
+}
+
+.mod-tad-blocks .tb-item-table {
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.mod-tad-blocks .tb-item-table tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+.mod-tad-blocks .tb-item-table tbody tr:hover {
+    background-color: #f9fcf9;
+}
+
+.mod-tad-blocks .tb-item-table tbody td {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px solid var(--mod-border);
+    padding: 0.625rem 0.5rem;
+    vertical-align: middle;
+}
+
+.mod-tad-blocks .tb-thumb-preview {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--mod-border);
+    border-radius: 0.375rem;
+    background-color: var(--mod-panel-bg);
+    background-size: cover;
+    background-position: center;
+}
+
+.mod-tad-blocks .tb-subform-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin: 0.75rem 0 1rem;
+}
+
+.mod-tad-blocks .tb-upload-panel {
+    background-color: var(--mod-panel-bg);
+    border: 1.5px dashed #96b09e;
+    border-radius: var(--mod-radius);
+    padding: 1.125rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.mod-tad-blocks .tb-panel-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    margin: 0 0 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.mod-tad-blocks .tb-option-label {
+    font-weight: 600;
+    color: var(--mod-text);
+    margin-bottom: 0.3rem;
+    display: block;
+    font-size: 0.9375rem;
+}
+
+.mod-tad-blocks .tb-option-hint {
+    font-size: 0.85rem;
+    color: var(--mod-muted);
+    margin-top: 0.25rem;
+}
+
+.mod-tad-blocks .tb-code-textarea {
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    background-color: #fbfdfb;
+}
+
+.mod-tad-blocks .tb-pdf-path {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--mod-muted);
+    word-break: break-all;
+}
+
+.mod-tad-blocks .tb-pdf-path:empty {
+    display: none;
+}
+
+.mod-tad-blocks .tb-batch-panel {
+    background-color: var(--mod-panel-bg);
+    border: 1px solid var(--mod-border);
+    border-radius: var(--mod-radius);
+    padding: 1.125rem 1.25rem;
+    margin: 0.75rem 0 1.25rem;
+}
+

@@ -90,6 +90,12 @@ define('_MD_TAD_BLOCKS_HTML', 'HTML類型');
 define('_MD_TAD_BLOCKS_CUSTOMIZED', '自訂區塊（HTML）');
 define('_MD_TAD_BLOCKS_SAVED', '已成功執行！');
 define('_MD_TAD_BLOCKS_ADDED', '已成功新增！');
+define('_MD_TAD_BLOCKS_TOTAL_COUNT', '共 %s 筆');
+define('_MD_TAD_BLOCKS_ALL_MODULES', '全部模組');
+define('_MD_TAD_BLOCKS_MODULE_BLOCK', '模組區塊');
+define('_MD_TAD_BLOCKS_CLONE_BLOCK', '複製區塊');
+define('_MD_TAD_BLOCKS_DELETED', '已刪除');
+define('_MD_TAD_BLOCKS_CLEAR_FILTER', '清除篩選');
 $dir = XOOPS_ROOT_PATH . "/modules/tad_blocks/type/";
 if (is_dir($dir)) {
     if ($dh = opendir($dir)) {

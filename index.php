@@ -1,6 +1,7 @@
 <?php
 use Xmf\Request;
 use XoopsModules\Tadtools\AccessibilityFixer;
+use XoopsModules\Tadtools\BootstrapTable;
 use XoopsModules\Tadtools\CkEditor;
 use XoopsModules\Tadtools\SweetAlert2;
 use XoopsModules\Tadtools\TadDataCenter;
@@ -96,7 +97,7 @@ switch ($op) {
 /*-----------秀出結果區--------------*/
 $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
 $xoopsTpl->assign('now_op', $op);
-$xoTheme->addStylesheet('modules/tad_blocks/css/module.css');
+$xoTheme->addStylesheet('modules/tad_blocks/css/module.css?v=' . filemtime(__DIR__ . '/css/module.css'));
 $xoTheme->addStylesheet('modules/tadtools/css/my-input.css');
 include_once XOOPS_ROOT_PATH . '/footer.php';
 
@@ -146,6 +147,7 @@ function my_blocks()
         header("location:index.php?op=block_form");
         exit;
     } else {
+        BootstrapTable::render(false, false, true);
         $SweetAlert2 = new SweetAlert2();
         $SweetAlert2->setVar('method', 'post');
         $XOOPS_TOKEN_REQUEST = $GLOBALS['xoopsSecurity']->createToken();
@@ -153,6 +155,8 @@ function my_blocks()
         $xoopsTpl->assign('XOOPS_TOKEN_REQUEST', $XOOPS_TOKEN_REQUEST);
         $xoopsTpl->assign('position_arr', $position_arr);
         $xoopsTpl->assign('my_blocks', $my_blocks);
+        $xoopsTpl->assign('my_blocks_count', count($my_blocks));
+        $xoopsTpl->assign('my_blocks_count_label', sprintf(_MD_TAD_BLOCKS_TOTAL_COUNT, count($my_blocks)));
     }
 }
 

@@ -88,6 +88,12 @@ define('_MD_TAD_BLOCKS_HTML', 'HTML Type');
 define('_MD_TAD_BLOCKS_CUSTOMIZED', 'Custom Blocks (HTML)');
 define('_MD_TAD_BLOCKS_SAVED', 'Saved successfully!');
 define('_MD_TAD_BLOCKS_ADDED', 'Added successfully!');
+define('_MD_TAD_BLOCKS_TOTAL_COUNT', '%s total');
+define('_MD_TAD_BLOCKS_ALL_MODULES', 'All modules');
+define('_MD_TAD_BLOCKS_MODULE_BLOCK', 'Module block');
+define('_MD_TAD_BLOCKS_CLONE_BLOCK', 'Cloned block');
+define('_MD_TAD_BLOCKS_DELETED', 'Deleted');
+define('_MD_TAD_BLOCKS_CLEAR_FILTER', 'Clear filter');
 
 $dir = XOOPS_ROOT_PATH . "/modules/tad_blocks/type/";
 if (is_dir($dir)) {

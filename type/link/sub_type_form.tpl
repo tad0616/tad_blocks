@@ -1,50 +1,52 @@
 <div id="save_msg"></div>
-<table class="table" id="new_form">
-    <tbody id="sort">
-        <{if $text|default:false}>
-            <{foreach from=$text key=i item=data}>
-                <{if $i<10000}>
-                    <tr id="form_data<{$i|default:''}>">
-                        <td>
-                            <button type="button" id="<{$i|default:''}>" class="btn btn-sm btn-danger remove_me" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-times" aria-hidden="true"></i></button>
-                        </td>
-                        <td>
-                            <div id="demo_pic<{$i|default:''}>" style="width:2rem;height:2rem;border:0.0625rem solid #cfcfcf;background-image:url('<{$img_url.$i}>');background-size:cover;"></div>
-                        </td>
-                        <td style="width: 7.5rem;">
-                            <input type="file" name="img[<{$i|default:''}>]" id="img<{$i|default:''}>" data-id="<{$i|default:''}>" class="upload_img" style="width: 7.5rem;">
-                            <input type="hidden" name="TDC[img_url][<{$i|default:''}>]" id="img_url<{$i|default:''}>" value="<{$img_url.$i}>">
-                        </td>
-                        <td>
-                            <input type="text" name="TDC[url][<{$i|default:''}>]" id="url<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_URL}>" value="<{$url.$i}>">
-                        </td>
-                        <td>
-                            <input type="text" name="TDC[text][<{$i|default:''}>]" id="text<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TEXT}>" value="<{$data|default:''}>">
-                        </td>
-                        <td>
-                            <select name="TDC[target][<{$i|default:''}>]" id="target<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
-                                <option value="_self" <{if $target.$i|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
-                                <option value="_blank" <{if $target.$i|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
-                            </select>
-                        </td>
-                    </tr>
-                <{/if}>
-            <{/foreach}>
-        <{/if}>
-    </tbody>
-</table>
+<div class="tb-item-table-wrap">
+    <table class="table tb-item-table" id="new_form">
+        <tbody id="sort">
+            <{if $text|default:false}>
+                <{foreach from=$text key=i item=data}>
+                    <{if $i<10000}>
+                        <tr id="form_data<{$i|default:''}>">
+                            <td style="width: 3rem;">
+                                <button type="button" id="<{$i|default:''}>" class="btn btn-sm btn-danger remove_me" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-times" aria-hidden="true"></i></button>
+                            </td>
+                            <td style="width: 3rem;">
+                                <div id="demo_pic<{$i|default:''}>" class="tb-thumb-preview" style="background-image:url('<{$img_url.$i}>');"></div>
+                            </td>
+                            <td style="width: 8.5rem;">
+                                <input type="file" name="img[<{$i|default:''}>]" id="img<{$i|default:''}>" data-id="<{$i|default:''}>" class="upload_img form-control form-control-sm" style="width: 8rem;">
+                                <input type="hidden" name="TDC[img_url][<{$i|default:''}>]" id="img_url<{$i|default:''}>" value="<{$img_url.$i}>">
+                            </td>
+                            <td>
+                                <input type="text" name="TDC[url][<{$i|default:''}>]" id="url<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_URL}>" value="<{$url.$i}>">
+                            </td>
+                            <td>
+                                <input type="text" name="TDC[text][<{$i|default:''}>]" id="text<{$i|default:''}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TEXT}>" value="<{$data|default:''}>">
+                            </td>
+                            <td style="width: 9rem;">
+                                <select name="TDC[target][<{$i|default:''}>]" id="target<{$i|default:''}>" class="form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
+                                    <option value="_self" <{if $target.$i|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
+                                    <option value="_blank" <{if $target.$i|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
+                                </select>
+                            </td>
+                        </tr>
+                    <{/if}>
+                <{/foreach}>
+            <{/if}>
+        </tbody>
+    </table>
+</div>
 
 <!--表單樣板-->
 <table style="display:none;">
     <tr id="form_data">
-        <td>
+        <td style="width: 3rem;">
             <button type="button" data-name="remove_me" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-times" aria-hidden="true"></i></button>
         </td>
-        <td>
-            <div id="demo_pic" style="width:2rem;height:2rem;border:0.0625rem solid #cfcfcf;background-image:url('<{$default.img_url}>');background-size:cover;"></div>
+        <td style="width: 3rem;">
+            <div id="demo_pic" class="tb-thumb-preview" style="background-image:url('<{$default.img_url}>');"></div>
         </td>
-        <td style="width: 7.5rem;">
-            <input type="file" data-name="img" id="img" class="upload" style="width: 7.5rem;">
+        <td style="width: 8.5rem;">
+            <input type="file" data-name="img" id="img" class="upload form-control form-control-sm" style="width: 8rem;">
             <input type="hidden" data-name="TDC[img_url]" id="img_url">
         </td>
         <td>
@@ -53,8 +55,8 @@
         <td>
             <input type="text" data-name="TDC[text]" id="text" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TEXT}>">
         </td>
-        <td>
-            <select data-name="TDC[target]" id="target" class="form-control form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
+        <td style="width: 9rem;">
+            <select data-name="TDC[target]" id="target" class="form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
                 <option value="_self"><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
                 <option value="_blank"><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
             </select>
@@ -62,42 +64,54 @@
     </tr>
 </table>
 
-<div class="text-end">
-    <a href="#xoops_contents" id="add_form" class="btn btn-success"><{$smarty.const._MD_TAD_ADD_ONE}></a>
+<div class="tb-subform-toolbar">
+    <a href="#xoops_contents" id="add_form" class="btn btn-success">
+        <i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._MD_TAD_ADD_ONE}>
+    </a>
 </div>
 
 <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_batch_import.tpl"}>
 
-<div class="alert alert-info my-4">
-    <div class="my-1">
-        <{$smarty.const._LINK_SHOW_TYPE}>
-        <select name="TDC[show_type]" id="show_type" class="my-input">
-        <option value="default" <{if $show_type=='default'}>selected<{/if}>><{$smarty.const._LINK_DEFAULT}></option>
-        <option value="none" <{if $show_type=='none'}>selected<{/if}>><{$smarty.const._LINK_NONE}></option>
-        <option value="ul" <{if $show_type=='ul'}>selected<{/if}>><{$smarty.const._LINK_UL}></option>
-        <option value="ol" <{if $show_type=='ol'}>selected<{/if}>><{$smarty.const._LINK_OL}></option>
-        <option value="table" <{if $show_type=='table'}>selected<{/if}>><{$smarty.const._LINK_TABLE}></option>
-        <option value="image" <{if $show_type=='image'}>selected<{/if}>><{$smarty.const._LINK_IMAGE}></option>
-        </select>
-    </div>
-    <div class="my-1">
-        <{$smarty.const._LINK_HIDE_PIC}><select name="TDC[hide_pic]]" id="hide_pic" class="my-input">
-        <option value="show" <{if $hide_pic=='show'}>selected<{/if}>><{$smarty.const._NO}></option>
-        <option value="hide" <{if $hide_pic=='hide'}>selected<{/if}>><{$smarty.const._YES}></option>
-        </select>
-    </div>
-    <div class="my-1">
-        <{$smarty.const._LINK_ITEM_CSS}><input type="text" name="TDC[item_css]" id="item_css" value="<{$item_css|default:''}>" style="width:80%;" class="my-input">
-    </div>
-    <div class="my-1">
-        <{$smarty.const._LINK_IMG_CSS}><input type="text" name="TDC[img_css]" id="img_css" value="<{$img_css|default:''}>" style="width:80%;" class="my-input">
-    </div>
-    <div class="my-1">
-        <{$smarty.const._LINK_TXT_CSS}><input type="text" name="TDC[txt_css]" id="txt_css" value="<{$txt_css|default:''}>" style="width:80%;" class="my-input">
-    </div>
-    <div class="my-1">
-        <{$smarty.const._LINK_PIC_WIDTH}><input type="number" name="TDC[pic_width]" id="pic_width" value="<{$pic_width|default:''}>"  class="my-input">px
-        <{$smarty.const._LINK_PIC_DESC}>
+<div class="tb-panel my-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="tb-option-label" for="show_type"><{$smarty.const._LINK_SHOW_TYPE}></label>
+            <select name="TDC[show_type]" id="show_type" class="form-select">
+                <option value="default" <{if $show_type=='default'}>selected<{/if}>><{$smarty.const._LINK_DEFAULT}></option>
+                <option value="none" <{if $show_type=='none'}>selected<{/if}>><{$smarty.const._LINK_NONE}></option>
+                <option value="ul" <{if $show_type=='ul'}>selected<{/if}>><{$smarty.const._LINK_UL}></option>
+                <option value="ol" <{if $show_type=='ol'}>selected<{/if}>><{$smarty.const._LINK_OL}></option>
+                <option value="table" <{if $show_type=='table'}>selected<{/if}>><{$smarty.const._LINK_TABLE}></option>
+                <option value="image" <{if $show_type=='image'}>selected<{/if}>><{$smarty.const._LINK_IMAGE}></option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="tb-option-label" for="hide_pic"><{$smarty.const._LINK_HIDE_PIC}></label>
+            <select name="TDC[hide_pic]]" id="hide_pic" class="form-select">
+                <option value="show" <{if $hide_pic=='show'}>selected<{/if}>><{$smarty.const._NO}></option>
+                <option value="hide" <{if $hide_pic=='hide'}>selected<{/if}>><{$smarty.const._YES}></option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="tb-option-label" for="pic_width"><{$smarty.const._LINK_PIC_WIDTH}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[pic_width]" id="pic_width" value="<{$pic_width|default:''}>" class="form-control">
+                <span class="input-group-text">px</span>
+            </div>
+            <div class="tb-option-hint"><{$smarty.const._LINK_PIC_DESC}></div>
+        </div>
+        <div class="col-md-4">
+            <label class="tb-option-label" for="item_css"><{$smarty.const._LINK_ITEM_CSS}></label>
+            <input type="text" name="TDC[item_css]" id="item_css" value="<{$item_css|default:''}>" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="tb-option-label" for="img_css"><{$smarty.const._LINK_IMG_CSS}></label>
+            <input type="text" name="TDC[img_css]" id="img_css" value="<{$img_css|default:''}>" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="tb-option-label" for="txt_css"><{$smarty.const._LINK_TXT_CSS}></label>
+            <input type="text" name="TDC[txt_css]" id="txt_css" value="<{$txt_css|default:''}>" class="form-control">
+        </div>
     </div>
 </div>
 

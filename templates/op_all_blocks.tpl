@@ -1,36 +1,57 @@
-
-<h3>
-<{$smarty.const._MD_TADBLOCKS_BLOCKS}>
-    <a href="index.php?op=block_form" class="btn btn-primary"><{$smarty.const._MD_TAD_BLOCKS_ADD_BLOCK}></a></h3>
-
-<form class="d-flex flex-wrap align-items-center gap-2 mb-3">
-    <label for="only_mod" class="me-2"><{$smarty.const._MD_TAD_BLOCKS_ONLY}></label>
-    <select id="only_mod" class="form-select me-3" style="max-width: 20rem;">
-        <option value=""></option>
-        <{foreach from=$all_dir key=dirname item=name}>
-            <option value="<{$dirname|default:''}>"><{$name|default:''}> (<{$dirname|default:''}>)</option>
-        <{/foreach}>
-    </select>
-
-    <div class="form-check form-check-inline">
-        <label class="form-check-label">
-            <input type="checkbox" class="form-check-input" id="only_visible" checked aria-label="<{$smarty.const._MD_TAD_BLOCKS_ONLY_VISIBLE}>">
-            <{$smarty.const._MD_TAD_BLOCKS_ONLY_VISIBLE}>
-        </label>
+<div class="tb-page-header">
+    <div class="tb-page-title-wrap">
+        <h3 class="tb-page-title">
+            <i class="fa fa-cubes" aria-hidden="true"></i>
+            <{$smarty.const._MD_TADBLOCKS_BLOCKS}>
+        </h3>
     </div>
-</form>
+    <div>
+        <a href="index.php?op=block_form" class="btn btn-primary">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+            <{$smarty.const._MD_TAD_BLOCKS_ADD_BLOCK}>
+        </a>
+    </div>
+</div>
+
+<div class="tb-panel">
+    <form class="d-flex flex-wrap align-items-center gap-3" onsubmit="return false;">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <label for="only_mod" class="col-form-label fw-semibold"><{$smarty.const._MD_TAD_BLOCKS_ONLY}></label>
+            <select id="only_mod" class="form-select" style="width: auto; min-width: 15rem;">
+                <option value=""><{$smarty.const._MD_TAD_BLOCKS_ALL_MODULES}></option>
+                <{foreach from=$all_dir key=dirname item=name}>
+                    <option value="<{$dirname|default:''}>"><{$name|default:''}> (<{$dirname|default:''}>)</option>
+                <{/foreach}>
+            </select>
+        </div>
+
+        <div class="form-check form-check-inline mb-0">
+            <label class="form-check-label d-inline-flex align-items-center gap-2">
+                <input type="checkbox" class="form-check-input mt-0" id="only_visible" checked aria-label="<{$smarty.const._MD_TAD_BLOCKS_ONLY_VISIBLE}>">
+                <span><{$smarty.const._MD_TAD_BLOCKS_ONLY_VISIBLE}></span>
+            </label>
+        </div>
+
+        <button type="button" id="clear_filter_btn" class="btn btn-sm btn-outline-secondary" style="display: none;">
+            <i class="fa fa-times" aria-hidden="true"></i>
+            <{$smarty.const._MD_TAD_BLOCKS_CLEAR_FILTER}>
+        </button>
+    </form>
+</div>
 
 <div class="mb-5">
-    <{if $theme_type|default:false}>
-        <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_position_`$theme_type`.tpl"}>
-    <{else}>
-        <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_position_theme_type_5.tpl"}>
-    <{/if}>
-    <div class="my-3">
-        <img src="images/blue.gif" alt="">模組區塊
-        <img src="images/green.gif" alt="">複製區塊
-        <img src="images/red.gif" alt=""><{$smarty.const._MD_TAD_BLOCKS_CUSTOM_BLOCK}>(<{$smarty.const._MD_TAD_BLOCKS_HTML}>)
-        <img src="images/orange.gif" alt=""><{$smarty.const._MD_TAD_BLOCKS_CUSTOM_BLOCK}>(<{$smarty.const._MD_TAD_BLOCKS_PHP}>)
+    <div class="tb-position-wrap">
+        <{if $theme_type|default:false}>
+            <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_position_`$theme_type`.tpl"}>
+        <{else}>
+            <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_position_theme_type_5.tpl"}>
+        <{/if}>
+    </div>
+    <div class="tb-legend" aria-label="Block type legend">
+        <span class="tb-legend-item"><span class="tb-legend-dot tb-legend-dot--module" aria-hidden="true"></span><{$smarty.const._MD_TAD_BLOCKS_MODULE_BLOCK}></span>
+        <span class="tb-legend-item"><span class="tb-legend-dot tb-legend-dot--clone" aria-hidden="true"></span><{$smarty.const._MD_TAD_BLOCKS_CLONE_BLOCK}></span>
+        <span class="tb-legend-item"><span class="tb-legend-dot tb-legend-dot--html" aria-hidden="true"></span><{$smarty.const._MD_TAD_BLOCKS_CUSTOM_BLOCK}> (<{$smarty.const._MD_TAD_BLOCKS_HTML}>)</span>
+        <span class="tb-legend-item"><span class="tb-legend-dot tb-legend-dot--php" aria-hidden="true"></span><{$smarty.const._MD_TAD_BLOCKS_CUSTOM_BLOCK}> (<{$smarty.const._MD_TAD_BLOCKS_PHP}>)</span>
     </div>
 </div>
 
@@ -85,6 +106,12 @@
             invisible_block();
         });
 
+        $('#clear_filter_btn').on('click', function(){
+            $('#only_mod').val('');
+            $('#only_visible').prop('checked', true);
+            invisible_block();
+        });
+
 
 
         $('.module_id').click(function(){
@@ -109,7 +136,6 @@
 
         $('.change_visible').click(function(){
             var bid=$(this).data('bid');
-            console.log(bid);
             if($('#bid-'+bid).hasClass('visible_block')){
                 $('#bid-'+bid).removeClass("visible_block");
                 $('#bid-'+bid).addClass("invisible_block");
@@ -145,6 +171,12 @@
 
         var only_mod=$('#only_mod').val();
         var only_visible=$('#only_visible').prop('checked');
+
+        if(only_mod!='' || !only_visible){
+            $('#clear_filter_btn').show();
+        }else{
+            $('#clear_filter_btn').hide();
+        }
 
         if(only_mod!='' && only_visible==true){
             $('.b-item').hide();

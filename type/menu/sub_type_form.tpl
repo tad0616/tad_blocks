@@ -1,50 +1,52 @@
 <{$migrate|default:''}>
 
 <div id="save_msg"></div>
-<table class="table" id="new_form">
-    <tbody id="sort">
-        <{if $text|default:false}>
-            <{foreach from=$text key=i item=data}>
-                <tr id="form_data<{$i}>">
-                    <td style="width:40px;">
-                        <button type="button" id="<{$i}>" class="btn btn-sm btn-danger remove_me"><i class="fa fa-trash" aria-hidden="true"></i></button>
-                    </td>
-                    <td style="width:120px;" >
-                        <input type="text" name="TDC[icon][<{$i}>]" id="icon<{$i}>" class="selectpicker form-control" value="<{$icon.$i}>">
-                    </td>
-                    <td>
-                        <input type="text" name="TDC[url][<{$i}>]" id="url<{$i}>" class="form-control" placeholder="<{$smarty.const._MENU_ADD_URL}>" value="<{$url.$i}>">
-                    </td>
-                    <td>
-                        <input type="text" name="TDC[text][<{$i}>]" id="text<{$i}>" class="form-control" placeholder="<{$smarty.const._MENU_ADD_TEXT}>" value="<{$data|default:''}>">
-                    </td>
-                    <td>
-                        <select name="TDC[target][<{$i}>]" id="target<{$i}>" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
-                            <option value="_self" <{if $target.$i|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
-                            <option value="_blank" <{if $target.$i|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
-                        </select>
-                    </td>
-                    <td style="width: 200px">
-                        <div class="d-inline-block">
-                            <div class="input-group">
-                                <input type="text" name="TDC[m_color][<{$i}>]" id="m_color<{$i}>" class="form-control color-picker" data-hex="true" value="<{$m_color.$i}>">
-                                <span class="input-group-text contrast-ratio" id="contrast<{$i}>"></span>
+<div class="tb-item-table-wrap">
+    <table class="table tb-item-table" id="new_form">
+        <tbody id="sort">
+            <{if $text|default:false}>
+                <{foreach from=$text key=i item=data}>
+                    <tr id="form_data<{$i}>">
+                        <td style="width: 3rem;">
+                            <button type="button" id="<{$i}>" class="btn btn-sm btn-danger remove_me" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                        </td>
+                        <td style="width: 7.5rem;">
+                            <input type="text" name="TDC[icon][<{$i}>]" id="icon<{$i}>" class="selectpicker form-control" value="<{$icon.$i}>">
+                        </td>
+                        <td>
+                            <input type="text" name="TDC[url][<{$i}>]" id="url<{$i}>" class="form-control" placeholder="<{$smarty.const._MENU_ADD_URL}>" value="<{$url.$i}>">
+                        </td>
+                        <td>
+                            <input type="text" name="TDC[text][<{$i}>]" id="text<{$i}>" class="form-control" placeholder="<{$smarty.const._MENU_ADD_TEXT}>" value="<{$data|default:''}>">
+                        </td>
+                        <td style="width: 9rem;">
+                            <select name="TDC[target][<{$i}>]" id="target<{$i}>" class="form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
+                                <option value="_self" <{if $target.$i|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
+                                <option value="_blank" <{if $target.$i|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
+                            </select>
+                        </td>
+                        <td style="width: 13rem;">
+                            <div class="d-inline-block">
+                                <div class="input-group">
+                                    <input type="text" name="TDC[m_color][<{$i}>]" id="m_color<{$i}>" class="form-control color-picker" data-hex="true" value="<{$m_color.$i}>">
+                                    <span class="input-group-text contrast-ratio" id="contrast<{$i}>"></span>
+                                </div>
                             </div>
-                        </div>
-                    </td>
-                </tr>
-            <{/foreach}>
-        <{/if}>
-    </tbody>
-</table>
+                        </td>
+                    </tr>
+                <{/foreach}>
+            <{/if}>
+        </tbody>
+    </table>
+</div>
 
 <!--表單樣板-->
 <table style="display:none;">
     <tr id="form_data">
-        <td style="width:40px;">
-            <button type="button" data-name="remove_me" class="btn btn-sm btn-danger" ><i class="fa fa-trash" aria-hidden="true"></i></button>
+        <td style="width: 3rem;">
+            <button type="button" data-name="remove_me" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}>" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></button>
         </td>
-        <td style="width:100px;">
+        <td style="width: 7.5rem;">
             <input type="text" data-name="TDC[icon]" id="icon" class="selectpicker icon-picker-input form-control" value="<{$default.icon}>">
         </td>
         <td>
@@ -53,13 +55,13 @@
         <td>
             <input type="text" data-name="TDC[text]" id="text" class="form-control" placeholder="<{$smarty.const._MENU_ADD_TEXT}>">
         </td>
-        <td>
-            <select data-name="TDC[target]" id="target" class="form-control" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
+        <td style="width: 9rem;">
+            <select data-name="TDC[target]" id="target" class="form-select" placeholder="<{$smarty.const._LINK_ADD_TARGET}>">
                 <option value="_self" <{if $default.target|default:'' == '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_SELF}></option>
                 <option value="_blank" <{if $default.target|default:'' != '_self'}>selected<{/if}>><{$smarty.const._LINK_ADD_TARGET_BLANK}></option>
             </select>
         </td>
-        <td style="width: 200px">
+        <td style="width: 13rem;">
             <div class="d-inline-block">
                 <div class="input-group">
                     <input type="text" data-name="TDC[m_color]" id="m_color" class="form-control">
@@ -70,25 +72,32 @@
     </tr>
 </table>
 
-<div class="text-end">
-    <a href="#xoops_contents" id="add_form" class="btn btn-success"><{$smarty.const._MD_TAD_ADD_ONE}></a>
+<div class="tb-subform-toolbar">
+    <a href="#xoops_contents" id="add_form" class="btn btn-success">
+        <i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._MD_TAD_ADD_ONE}>
+    </a>
 </div>
 
 
 <{include file="$xoops_rootpath/modules/tad_blocks/templates/sub_batch_import.tpl"}>
 
-<div class="alert alert-info my-4">
-    <div class="my-1">
-        <{$smarty.const._MENU_FONT_SIZE}>
-        <input type="number" name="TDC[font_size]" id="font_size" value="<{$font_size|default:''}>" class="my-input"> px
-    </div>
-    <div class="my-1">
-        <{$smarty.const._MENU_TEXT_ALIGN}>
-        <select name="TDC[text_align]" id="text_align" class="my-input">
-            <option value="left" <{if $text_align=='left'}>selected<{/if}>><{$smarty.const._MENU_LEFT}></option>
-            <option value="center" <{if $text_align=='center'}>selected<{/if}>><{$smarty.const._MENU_CENTER}></option>
-            <option value="right" <{if $text_align=='right'}>selected<{/if}>><{$smarty.const._MENU_RIGHT}></option>
-        </select>
+<div class="tb-panel my-4">
+    <div class="row g-3">
+        <div class="col-sm-6 col-md-4">
+            <label class="tb-option-label" for="font_size"><{$smarty.const._MENU_FONT_SIZE}></label>
+            <div class="input-group">
+                <input type="number" name="TDC[font_size]" id="font_size" value="<{$font_size|default:''}>" class="form-control">
+                <span class="input-group-text">px</span>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <label class="tb-option-label" for="text_align"><{$smarty.const._MENU_TEXT_ALIGN}></label>
+            <select name="TDC[text_align]" id="text_align" class="form-select">
+                <option value="left" <{if $text_align=='left'}>selected<{/if}>><{$smarty.const._MENU_LEFT}></option>
+                <option value="center" <{if $text_align=='center'}>selected<{/if}>><{$smarty.const._MENU_CENTER}></option>
+                <option value="right" <{if $text_align=='right'}>selected<{/if}>><{$smarty.const._MENU_RIGHT}></option>
+            </select>
+        </div>
     </div>
 </div>
 

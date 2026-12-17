@@ -30,13 +30,14 @@ $perm_name = 'tad_blocks';
 //權限描述
 $perm_desc = _MA_TADBLOCKS_PERM_DESC;
 
-//建立XOOPS權限表單
-$formi = new \XoopsGroupPermForm($perm_page_title, $module_id, $perm_name, $perm_desc, null, false);
+//建立XOOPS權限表單（標題與說明已由樣板頁首呈現，避免重複）
+$formi = new \XoopsGroupPermForm('', $module_id, $perm_name, '', null, false);
 
 //將權限項目設進表單中
 foreach ($item_list as $item_id => $item_name) {
     $formi->addItem($item_id, $item_name);
 }
 
-echo $formi->render();
+$xoopsTpl->assign('module_id', (int) $module_id);
+$xoopsTpl->assign('permission_content', $formi->render());
 include_once 'footer.php';

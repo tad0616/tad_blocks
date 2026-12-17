@@ -60,7 +60,7 @@ $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, 
 $xoopsTpl->assign('now_op', $op);
 $xoopsTpl->assign('show_build_logo', $xoopsModuleConfig['show_build_logo']);
 
-$xoTheme->addStylesheet('modules/tad_blocks/css/module.css');
+$xoTheme->addStylesheet('modules/tad_blocks/css/module.css?v=' . filemtime(__DIR__ . '/css/module.css'));
 include_once XOOPS_ROOT_PATH . '/footer.php';
 
 /*-----------功能函數區--------------*/
