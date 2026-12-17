@@ -34,7 +34,7 @@ function get_content($bid = 0)
     }
     Fontawesome6Picker::render();
     $MColorPicker = new MColorPicker('.color-picker');
-    $MColorPicker->render('bootstrap');
+    $MColorPicker->render('bootstrap5');
     $migrate = Utility::add_migrate('return');
     $xoopsTpl->assign('migrate', $migrate);
 

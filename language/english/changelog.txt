@@ -19,6 +19,8 @@ tad_blocks 3.9 (Released 2026-12-17)
 17. Migrated templates and output markup to Bootstrap 5
 18. Updated tad_blocks table bid column type and added uid index
 19. Redesigned frontend and backend UI with high-contrast pine-green palette and Bootstrap-Table
+20. Added "Countdown" block type
+21. Fixed color picker button separated from its input, and new menu items saving colors in RGB format
 
 tad_blocks 3.8 (Released 2026-10-30)
 =================================================

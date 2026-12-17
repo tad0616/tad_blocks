@@ -65,13 +65,13 @@
         </div>
         <div class="col-sm-6 col-md-4">
             <label class="tb-option-label" for="text_color"><{$smarty.const._MARQUEE_FONT_COLOR}></label>
-            <div class="input-group">
+            <div class="input-group flex-nowrap">
                 <input type="text" name="TDC[text_color]" id="text_color" value="<{$text_color|default:''}>" class="form-control color-picker" data-hex="true">
             </div>
         </div>
         <div class="col-sm-6 col-md-4">
             <label class="tb-option-label" for="bg_color"><{$smarty.const._MARQUEE_BG_COLOR}></label>
-            <div class="input-group">
+            <div class="input-group flex-nowrap">
                 <input type="text" name="TDC[bg_color]" id="bg_color" value="<{$bg_color|default:''}>" class="form-control color-picker" data-hex="true">
             </div>
         </div>
@@ -104,7 +104,7 @@
         </div>
         <div class="col-sm-6 col-md-3">
             <label class="tb-option-label" for="border_color"><{$smarty.const._MARQUEE_BORDER_COLOR}></label>
-            <div class="input-group">
+            <div class="input-group flex-nowrap">
                 <input type="text" name="TDC[border_color]" id="border_color" value="<{$border_color|default:''}>" class="form-control color-picker" data-hex="true">
             </div>
         </div>

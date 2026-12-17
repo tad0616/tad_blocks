@@ -26,11 +26,9 @@
                             </select>
                         </td>
                         <td style="width: 13rem;">
-                            <div class="d-inline-block">
-                                <div class="input-group">
-                                    <input type="text" name="TDC[m_color][<{$i}>]" id="m_color<{$i}>" class="form-control color-picker" data-hex="true" value="<{$m_color.$i}>">
-                                    <span class="input-group-text contrast-ratio" id="contrast<{$i}>"></span>
-                                </div>
+                            <div class="input-group flex-nowrap">
+                                <input type="text" name="TDC[m_color][<{$i}>]" id="m_color<{$i}>" class="form-control color-picker" data-hex="true" value="<{$m_color.$i}>">
+                                <span class="input-group-text contrast-ratio" id="contrast<{$i}>"></span>
                             </div>
                         </td>
                     </tr>
@@ -62,11 +60,9 @@
             </select>
         </td>
         <td style="width: 13rem;">
-            <div class="d-inline-block">
-                <div class="input-group">
-                    <input type="text" data-name="TDC[m_color]" id="m_color" class="form-control">
-                    <span class="input-group-text contrast-ratio" id="contrast"></span>
-                </div>
+            <div class="input-group flex-nowrap">
+                <input type="text" data-name="TDC[m_color]" id="m_color" class="form-control">
+                <span class="input-group-text contrast-ratio" id="contrast"></span>
             </div>
         </td>
     </tr>
@@ -257,7 +253,8 @@
             $(this).prop("name",$(this).data("name") + "[" + form_index+"]");
             $(this).prop("id",$(this).prop("id") + form_index);
             if ($(this).data("name") === "TDC[m_color]") {
-                $(this).addClass("color-picker");
+                // 樣板列不能先帶 data-hex，否則 mColorPicker 會在頁面載入時自動套用，複製後變成兩個挑選器
+                $(this).addClass("color-picker").attr("data-hex", "true");
             }
         });
         $("#form_data" + form_index + "  button").each(function(){
@@ -274,7 +271,7 @@
         $("#m_color" + form_index).mColorPicker({
             imageFolder: '<{$xoops_url}>/modules/tadtools/mColorPicker/images/',
             hex: true,
-            showPicker: 'bootstrap'
+            showPicker: 'bootstrap5'
         });
         updateContrast(form_index);
         $("#m_color" + form_index).change(function(){

@@ -127,7 +127,7 @@ function all_blocks()
     $FormValidator->render();
 
     $MColorPicker = new MColorPicker('.color-picker');
-    $MColorPicker->render('bootstrap');
+    $MColorPicker->render('bootstrap5');
 
     $TadUpFontFiles = new TadUpFiles('tad_themes', '/fonts');
     $TadUpFontFiles->set_col('logo_fonts', 0);

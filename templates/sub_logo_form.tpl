@@ -26,19 +26,19 @@
             <div class="row g-3 mb-3 align-items-center">
                 <label class="col-sm-2 col-form-label text-sm-end fw-semibold" for="font_color"><{$smarty.const._MD_TAD_BLOCKS_LOGO_TEXT_COLOR}></label>
                 <div class="col-sm-2">
-                    <div class="input-group">
+                    <div class="input-group flex-nowrap">
                         <input type="text" name="TDC[color]" class="form-control color-picker" value="<{$color|default:''}>" id="font_color" data-hex="true">
                     </div>
                 </div>
                 <label class="col-sm-2 col-form-label text-sm-end fw-semibold" for="border_color"><{$smarty.const._MD_TAD_BLOCKS_LOGO_BORDER_COLOR}></label>
                 <div class="col-sm-2">
-                    <div class="input-group">
+                    <div class="input-group flex-nowrap">
                         <input type="text" name="TDC[border_color]" class="form-control color-picker" value="<{$border_color|default:''}>" id="border_color" data-hex="true">
                     </div>
                 </div>
                 <label class="col-sm-2 col-form-label text-sm-end fw-semibold" for="shadow_color"><{$smarty.const._MD_TAD_BLOCKS_LOGO_SHADOW_COLOR}></label>
                 <div class="col-sm-2">
-                    <div class="input-group">
+                    <div class="input-group flex-nowrap">
                         <input type="text" name="TDC[shadow_color]" class="col-sm-10 form-control color-picker" value="<{$shadow_color|default:''}>" id="shadow_color" data-hex="true">
                     </div>
                 </div>
