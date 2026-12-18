@@ -52,12 +52,12 @@ if (is_dir($dir)) {
     }
 }
 
-// 判斷是否為 type/ 目錄下實際存在的區塊類型（空字串代表所見即所得）
+// 判斷是否為 type/ 目錄下實際存在的區塊類型（空字串或 '0' 代表所見即所得）
 function is_valid_block_type($type = '')
 {
     global $type_arr;
     $type = (string) $type;
-    if ($type === '') {
+    if ($type === '' || $type === '0') {
         return true;
     }
     foreach (array_keys($type_arr) as $key) {

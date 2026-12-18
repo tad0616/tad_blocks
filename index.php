@@ -227,8 +227,8 @@ function block_form($type = '', $bid = 0, $bbid = 0)
             $weight = 0;
         }
 
-        // 只接受 type/ 目錄下實際存在的類型；非管理員停用 embed 類型
-        if (!is_valid_block_type($type)) {
+        // 只接受 type/ 目錄下實際存在的類型；'0' 代表所見即所得，非管理員停用 embed 類型
+        if ($type === '0' || !is_valid_block_type($type)) {
             $type = '';
         }
         if (!$tad_blocks_adm && $type === 'embed') {
@@ -334,6 +334,9 @@ function block_save($type = '', $TDC = [], $bid = '', $bbid = '', $old_display =
 {
     global $xoopsDB, $xoopsUser, $tags, $tad_blocks_adm;
     $type = Utility::check_string($type);
+    if ($type === '0') {
+        $type = '';
+    }
     if (!is_valid_block_type($type) || (!$tad_blocks_adm && $type === 'embed')) {
         redirect_header($_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_NO_PERMISSION);
         exit;

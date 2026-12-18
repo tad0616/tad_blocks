@@ -21,6 +21,7 @@ tad_blocks 3.9 (Released 2026-12-17)
 19. Redesigned frontend and backend UI with high-contrast pine-green palette and Bootstrap-Table
 20. Added "Countdown" block type
 21. Fixed color picker button separated from its input, and new menu items saving colors in RGB format
+22. Fixed an issue where newly created WYSIWYG blocks failed to save on submit
 
 tad_blocks 3.8 (Released 2026-10-30)
 =================================================

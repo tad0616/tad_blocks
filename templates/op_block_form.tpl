@@ -20,7 +20,7 @@
                     </h3>
                     <select name="type" id="type" class="form-select" style="width: auto; min-width: 14rem;" onchange="location.href='index.php?op=block_form&type='+this.value+''">
                         <{foreach from=$type_arr key=val item=txt}>
-                            <option value="<{$val|default:''}>" <{if $type==$val}>selected="selected"<{/if}>><{$txt|default:''}></option>
+                            <option value="<{if $val === 0}><{else}><{$val|escape:'html'}><{/if}>" <{if ($type === '' && $val === 0) || $type === $val}>selected="selected"<{/if}>><{$txt|default:''}></option>
                         <{/foreach}>
                     </select>
                 <{/if}>
