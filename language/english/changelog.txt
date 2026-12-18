@@ -1,4 +1,4 @@
-tad_blocks 3.9 (Released 2026-12-17)
+tad_blocks 3.9 (Released 2026-12-18)
 =================================================
 1. Fixed a security issue allowing unauthenticated file uploads
 2. Fixed a security issue allowing arbitrary block columns to be modified in block management
