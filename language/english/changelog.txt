@@ -1,3 +1,11 @@
+tad_blocks 4.0 (Unreleased)
+=================================================
+1. Attachments now use the new attachment tool, which requires TadTools 4.1.3 or later
+2. Fixed new blocks being left empty and unmanageable when an attachment was not allowed. The block is now saved and the message names the file that was rejected
+3. Fixed images with the same name uploaded to image link and toolbar blocks overwriting the images of other blocks
+4. Fixed failed image or PDF uploads giving no explanation and clearing the original file
+5. Fixed attachments whose names contain "&" not being downloadable (existing blocks need to be saved again)
+
 tad_blocks 3.9 (Released 2026-12-18)
 =================================================
 1. Fixed a security issue allowing unauthenticated file uploads

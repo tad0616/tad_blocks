@@ -1,7 +1,6 @@
 <?php
 use Xmf\Request;
 use XoopsModules\Tadtools\TadDataCenter;
-use XoopsModules\Tadtools\TadUpFiles;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_blocks\Tools;
 
@@ -259,10 +258,10 @@ function update_title($bid, $title = '', $need_tag = '', $link_url = '')
     if (in_array($need_tag, $file_up)) {
         // 自行上傳的
         if (!empty($_FILES['tag2']['name'])) {
-            $TadUpFiles = new TadUpFiles("tad_blocks");
-            $TadUpFiles->set_col($need_tag, $bid);
-            $files_sn    = $TadUpFiles->upload_one_file($_FILES['tag2']['name'], $_FILES['tag2']['tmp_name'], $_FILES['tag2']['type'], $_FILES['tag2']['size'], null, null, null, null, true);
-            $new_tag_url = $TadUpFiles->get_pic_file('images', 'url', $files_sn);
+            $new_tag_url = Tools::upload($need_tag, 'tag2', $bid);
+            if ('' === $new_tag_url) {
+                die(Tools::$file_error);
+            }
         } else {
             // 沒上傳，自動產生的
             $TadDataCenter = new TadDataCenter('tad_blocks');

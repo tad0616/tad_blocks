@@ -5,8 +5,8 @@ use XoopsModules\Tadtools\FancyBox;
 use XoopsModules\Tadtools\FormValidator;
 use XoopsModules\Tadtools\MColorPicker;
 use XoopsModules\Tadtools\TadDataCenter;
-use XoopsModules\Tadtools\TadUpFiles;
 use XoopsModules\Tadtools\Utility;
+use XoopsModules\Tad_blocks\Tools;
 
 /**
  *  module
@@ -129,11 +129,8 @@ function all_blocks()
     $MColorPicker = new MColorPicker('.color-picker');
     $MColorPicker->render('bootstrap5');
 
-    $TadUpFontFiles = new TadUpFiles('tad_themes', '/fonts');
-    $TadUpFontFiles->set_col('logo_fonts', 0);
-    $fontUpForm = $TadUpFontFiles->upform(true, 'font');
-    $xoopsTpl->assign('fontUpForm', $fontUpForm);
-    $fonts = $TadUpFontFiles->get_file();
+    // 標題圖片使用佈景管理模組上傳的字型
+    $fonts = Tools::files('tad_themes', '/fonts')->item('logo_fonts', 0)->legacy();
     $xoopsTpl->assign('fonts', $fonts);
 
     $TadDataCenter = new TadDataCenter('tad_blocks');

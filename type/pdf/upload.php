@@ -1,6 +1,6 @@
 <?php
-use XoopsModules\Tadtools\TadUpFiles;
 use XoopsModules\Tadtools\Utility;
+use XoopsModules\Tad_blocks\Tools;
 
 require_once '../../../../mainfile.php';
 
@@ -10,13 +10,5 @@ if (!$xoopsUser || !Utility::power_chk('tad_blocks', 1, '', true, 'tad_blocks'))
     exit;
 }
 
-$TadUpFiles = new TadUpFiles('tad_blocks');
-
-$rand = mt_rand(0, 999999);
-$TadUpFiles->set_col('pdf', $rand, 1);
-
-$files_sn = $TadUpFiles->upload_one_file($_FILES['pdf']['name'], $_FILES['pdf']['tmp_name'], $_FILES['pdf']['type'], $_FILES['pdf']['size'], null, null, null, null, true);
-
-$pdf = $TadUpFiles->get_pic_file('file', 'url', $files_sn);
-
-echo $pdf;
+// 成功時輸出檔案網址，失敗時輸出原因，由 sub_type_form.tpl 判斷
+echo Tools::upload('pdf', 'pdf') ?: Tools::$file_error;

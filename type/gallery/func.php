@@ -1,7 +1,7 @@
 <?php
-use XoopsModules\Tadtools\FancyBox;
 use XoopsModules\Tadtools\TadDataCenter;
-use XoopsModules\Tadtools\TadUpFiles;
+use XoopsModules\Tadtools\TadFiles;
+use XoopsModules\Tad_blocks\Tools;
 
 //取得 gallery 區塊 DataCenter 內容
 function get_content($bid = 0)
@@ -31,15 +31,8 @@ function get_content($bid = 0)
     }
 
     $pic_col_sn = !empty($block['pic_col_sn'][0]) ? $block['pic_col_sn'][0] : $default['pic_col_sn'];
-
-    $TadUpFiles = new TadUpFiles("tad_blocks");
-    $TadUpFiles->set_col('gallery', $pic_col_sn);
     $xoopsTpl->assign('pic_col_sn', $pic_col_sn);
-
-                                             // $TadUpFiles->set_var('require', true); //必填
-    $TadUpFiles->set_var("show_tip", false); //不顯示提示
-    $upform = $TadUpFiles->upform(true, 'gallery_files');
-    $xoopsTpl->assign('upform', $upform);
+    $xoopsTpl->assign('upform', Tools::files()->item('gallery', $pic_col_sn)->form('gallery_files', hint: false));
 
     return $block;
 }
@@ -49,52 +42,51 @@ function mk_content($bid, $TDC)
 {
 
     require __DIR__ . "/config.php";
-    $myts = \MyTextSanitizer::getInstance();
 
-    $mode        = empty($TDC['mode']) ? $default['mode'] : $myts->htmlSpecialChars($TDC['mode']);
+    $mode        = empty($TDC['mode']) ? $default['mode'] : $TDC['mode'];
     $show_desc   = empty($TDC['show_desc']) ? $default['show_desc'] : (int) $TDC['show_desc'];
-    $bg_size     = empty($TDC['bg_size']) ? $default['bg_size'] : $myts->htmlSpecialChars($TDC['bg_size']);
+    $bg_size     = empty($TDC['bg_size']) ? $default['bg_size'] : $TDC['bg_size'];
     $pic_col_sn  = empty($TDC['pic_col_sn']) ? $default['pic_col_sn'] : (int) $TDC['pic_col_sn'];
     $show_width  = empty($TDC['show_width']) ? $default['show_width'] : (int) $TDC['show_width'];
     $show_height = empty($TDC['show_height']) ? $default['show_height'] : (int) $TDC['show_height'];
     $desc_height = empty($TDC['desc_height']) ? $default['desc_height'] : (int) $TDC['desc_height'];
-    $thumb_css   = empty($TDC['thumb_css']) ? $default['thumb_css'] : $myts->htmlSpecialChars($TDC['thumb_css']);
-    $thumb_css .= "background-size: $bg_size";
-    $TadUpFiles = new TadUpFiles("tad_blocks");
-    $TadUpFiles->set_col('gallery', $pic_col_sn);
-    $TadUpFiles->upload_file('gallery_files', null, null, null, null, true);
+    $thumb_css   = empty($TDC['thumb_css']) ? $default['thumb_css'] : $TDC['thumb_css'];
 
-    $fancybox = new FancyBox(".fancybox_gallery" . $pic_col_sn, '1920', '1080');
-    $content  = $fancybox->render(false, null, null, null, true);
+    $item = Tools::files()->item('gallery', $pic_col_sn);
+    Tools::save_files($item, 'gallery_files');
 
+    $content = '';
     if ($mode === 'thumbs') {
 
-        $TadUpFiles->set_var('thumb_css', $thumb_css);
-        $TadUpFiles->set_var('show_width', $show_width);
-        $TadUpFiles->set_var('show_height', $show_height);
-        $TadUpFiles->set_var('desc_height', $desc_height);
-        $content .= "
-        <link rel='stylesheet' type='text/css' media='all' title='Style sheet' href='" . XOOPS_URL . "/modules/tad_blocks/type/gallery/thumbs.css'>";
-        $rand = mt_rand(0, 999999);
-        $TadUpFiles->set_var('dl_function_name', 'downloadFile' . $rand);
-        $content .= $TadUpFiles->show_files('gallery_files', true, $mode, $show_desc, false, null, null, false);
-
-        //show_files($upname="",$thumb=true,$show_mode="",$show_description=false,$show_dl=false,$limit=NULL,$path=NULL,$hash=false,$playSpeed=5000)
+        $content = Tools::files_html(
+            $item,
+            'thumb',
+            description: (bool) $show_desc,
+            width: $show_width,
+            height: $show_height,
+            fit: $bg_size,
+            itemStyle: $show_desc ? 'min-height: ' . ($show_height + $desc_height) . 'px' : '',
+            thumbStyle: $thumb_css,
+        );
 
     } elseif ($mode === 'marquee') {
 
-        $file_arr = $TadUpFiles->get_file(null, null, null, false, true);
-
-        $content .= "
+        $class   = "tb-files-gallery-{$pic_col_sn}";
+        $content = Tools::lightbox($class) . "
         <script src='" . XOOPS_URL . "/modules/tadtools/tad_loop/tad_loop.js'></script>
         <link rel='stylesheet' type='text/css' media='all' title='Style sheet' href='" . XOOPS_URL . "/modules/tadtools/tad_loop/tad_loop.css'>
-        <div class='tad-loop' id='tad-loop-{$bid}'>
+        <div class='tad-loop {$class}' id='tad-loop-{$bid}'>
             <div class='item-wrap'>
         ";
-        foreach ($file_arr as $files_sn => $pic) {
+        // 圖片以燈箱開啟，其他檔案直接下載
+        foreach ($item->files() as $file) {
+            $link = TadFiles::escape($file->isImage() ? $file->url() : $file->downloadUrl());
+            $attr = $file->isImage() ? " data-gallery='{$class}'" : '';
+            $src  = TadFiles::escape($file->thumbUrl());
+            $alt  = TadFiles::escape($file->displayName(true));
             $content .= "
             <div class='item'>
-                <a href='{$pic['path']}' rel='fgallery{$pic_col_sn}' class='fancybox_gallery{$pic_col_sn}'><img src='{$pic['tb_path']}' alt='{$pic['description']}'></a>
+                <a href='{$link}'{$attr}><img src='{$src}' alt='{$alt}'></a>
             </div>";
         }
 
@@ -112,23 +104,21 @@ function mk_content($bid, $TDC)
 
     } elseif ($mode === 'slide') {
 
-        $file_arr = $TadUpFiles->get_file(null, null, null, false, true);
-
-        $content .= "
+        $content = "
         <link rel='stylesheet' type='text/css' href='" . XOOPS_URL . "/modules/tadtools/tad_slide/tad-slide.css?t=2026032602' >
         <script type='text/javascript' src='" . XOOPS_URL . "/modules/tadtools/tad_slide/tad-slide.js?t=2026032602'></script>
 
         <div id='slide_{$pic_col_sn}' class='tad-slide' aria-label='圖片輪播'>
             <ul class='tad-slide__list'>";
 
-        foreach ($file_arr as $files_sn => $pic) {
+        foreach ($item->files(kind: 'img') as $file) {
+            $src = TadFiles::escape($file->url());
+            $alt = TadFiles::escape($file->displayName(true));
             $content .= "
                 <li class='tad-slide__item'>
-                    <img src='{$pic['path']}' alt='{$pic['description']}'>
+                    <img src='{$src}' alt='{$alt}'>
                 </li>
             ";
-
-            $i++;
         }
 
         $content .= "

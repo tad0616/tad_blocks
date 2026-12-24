@@ -88,6 +88,8 @@ define('_MD_TAD_BLOCKS_HTML', 'HTML Type');
 define('_MD_TAD_BLOCKS_CUSTOMIZED', 'Custom Blocks (HTML)');
 define('_MD_TAD_BLOCKS_SAVED', 'Saved successfully!');
 define('_MD_TAD_BLOCKS_ADDED', 'Added successfully!');
+define('_MD_TAD_BLOCKS_NEED_TADTOOLS', 'This feature requires TadTools 4.1.3 or later. Please upgrade the TadTools module first.');
+define('_MD_TAD_BLOCKS_UPLOAD_FAIL', 'The file could not be uploaded. Please make sure it does not exceed the server size limit.');
 define('_MD_TAD_BLOCKS_TOTAL_COUNT', '%s total');
 define('_MD_TAD_BLOCKS_ALL_MODULES', 'All modules');
 define('_MD_TAD_BLOCKS_MODULE_BLOCK', 'Module block');

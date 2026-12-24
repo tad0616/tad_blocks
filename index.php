@@ -5,8 +5,9 @@ use XoopsModules\Tadtools\BootstrapTable;
 use XoopsModules\Tadtools\CkEditor;
 use XoopsModules\Tadtools\SweetAlert2;
 use XoopsModules\Tadtools\TadDataCenter;
-use XoopsModules\Tadtools\TadUpFiles;
+use XoopsModules\Tadtools\TadFiles\TadFilesException;
 use XoopsModules\Tadtools\Utility;
+use XoopsModules\Tad_blocks\Tools;
 
 /**
  *  module
@@ -47,8 +48,7 @@ $old_display = Request::getString('display');
 switch ($op) {
 
     case "tufdl":
-        $TadUpFiles = new TadUpFiles("tad_blocks");
-        $TadUpFiles->add_file_counter($files_sn);
+        Tools::files()->downloadOrRedirect($files_sn);
         exit;
 
     case "block_form":
@@ -65,10 +65,12 @@ switch ($op) {
         }
         Utility::xoops_security_check();
         block_save($type, $TDC, $bid, $bbid, $old_display);
+        // 有附件不符規定時，區塊仍會儲存，並附上原因
+        $wait = Tools::$file_error ? 5 : 3;
         if ($bid) {
-            redirect_header($_SERVER['HTTP_REFERER'] ?? $_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_SAVED);
+            redirect_header($_SERVER['HTTP_REFERER'] ?? $_SERVER['PHP_SELF'], $wait, trim(_MD_TAD_BLOCKS_SAVED . ' ' . Tools::$file_error));
         } else {
-            redirect_header($_SERVER['PHP_SELF'], 3, _MD_TAD_BLOCKS_ADDED);
+            redirect_header($_SERVER['PHP_SELF'], $wait, trim(_MD_TAD_BLOCKS_ADDED . ' ' . Tools::$file_error));
         }
         exit;
         // redirect_header($_SERVER['HTTP_REFERER'], 3, "已成功執行！");
@@ -321,12 +323,14 @@ function import_remote_image($img_url = '')
         return '';
     }
 
-    $TadUpFiles = new TadUpFiles('tad_blocks');
-    $TadUpFiles->set_col('link', mt_rand(0, 999999), 1);
-    $files_sn = $TadUpFiles->import_one_file($tmp, 'link_' . Utility::randStr(6) . '.' . $ext_map[$info[2]], 1280, 120, '', '', true);
-    unlink($tmp);
-
-    return $files_sn ? $TadUpFiles->get_pic_file('images', 'url', $files_sn) : '';
+    try {
+        $name = 'link_' . Utility::randStr(6) . '.' . $ext_map[$info[2]];
+        return Tools::files()->item('link', mt_rand(1, 999999), 1)->import($tmp, $name, maxWidth: 1280, thumbWidth: 120, description: '')->url();
+    } catch (TadFilesException $e) {
+        return '';
+    } finally {
+        unlink($tmp);
+    }
 }
 
 //儲存並建立區塊

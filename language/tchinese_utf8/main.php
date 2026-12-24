@@ -90,6 +90,8 @@ define('_MD_TAD_BLOCKS_HTML', 'HTML類型');
 define('_MD_TAD_BLOCKS_CUSTOMIZED', '自訂區塊（HTML）');
 define('_MD_TAD_BLOCKS_SAVED', '已成功執行！');
 define('_MD_TAD_BLOCKS_ADDED', '已成功新增！');
+define('_MD_TAD_BLOCKS_NEED_TADTOOLS', '此功能需要 TadTools 4.1.3 以上版本，請先升級 TadTools 模組。');
+define('_MD_TAD_BLOCKS_UPLOAD_FAIL', '檔案上傳失敗，請確認檔案沒有超過主機的大小限制。');
 define('_MD_TAD_BLOCKS_TOTAL_COUNT', '共 %s 筆');
 define('_MD_TAD_BLOCKS_ALL_MODULES', '全部模組');
 define('_MD_TAD_BLOCKS_MODULE_BLOCK', '模組區塊');

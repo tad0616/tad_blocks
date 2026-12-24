@@ -3,7 +3,7 @@
 $modversion = [];
 
 $modversion['name']        = _MI_TADBLOCKS_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '3.9.0-Stable' : '3.9';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '4.0.0-Stable' : '4.0';
 $modversion['description'] = _MI_TADBLOCKS_DESC;
 $modversion['author']      = _MI_TADBLOCKS_AUTHOR;
 $modversion['credits']     = _MI_TADBLOCKS_CREDITS;
@@ -22,6 +22,7 @@ $modversion['author_website_url']  = 'https://www.tad0616.net';
 $modversion['author_website_name'] = _MI_TADBLOCKS_AUTHOR_WEB;
 $modversion['min_php']             = '8.3';
 $modversion['min_xoops']           = '2.5.11';
+$modversion['min_tadtools']        = '4.1.3';
 
 //---paypal資訊---//
 $modversion['paypal'] = [

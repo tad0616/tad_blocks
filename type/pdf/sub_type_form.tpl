@@ -29,7 +29,10 @@
     $(document).ready(function(){
         $('#pdf').on('change', function() {
             $(this).upload('<{$xoops_url}>/modules/tad_blocks/type/pdf/upload.php',{op:'upload'}, function(pdf_url) {
-                console.log(pdf_url);
+                if (!/^https?:/.test(pdf_url)) {
+                    alert($('<div>').html(pdf_url).text());
+                    return;
+                }
                 $('#demo_pdf').html(pdf_url);
                 $('#pdf_url').val(pdf_url);
             }, 'html');

@@ -1,7 +1,6 @@
 <?php
-use Xmf\Request;
-use XoopsModules\Tadtools\TadUpFiles;
 use XoopsModules\Tadtools\Utility;
+use XoopsModules\Tad_blocks\Tools;
 
 require_once '../../../../mainfile.php';
 
@@ -11,14 +10,5 @@ if (!$xoopsUser || !Utility::power_chk('tad_blocks', 1, '', true, 'tad_blocks'))
     exit;
 }
 
-$sort = Request::getInt('sort');
-
-$TadUpFiles = new TadUpFiles('tad_blocks');
-$rand       = mt_rand(0, 999999);
-$TadUpFiles->set_col('link', $rand, 1);
-
-$files_sn = $TadUpFiles->upload_one_file($_FILES['img']['name'][$sort], $_FILES['img']['tmp_name'][$sort], $_FILES['img']['type'][$sort], $_FILES['img']['size'][$sort]);
-
-$img = $TadUpFiles->get_pic_file('images', 'url', $files_sn);
-
-echo $img;
+// 成功時輸出檔案網址，失敗時輸出原因，由 sub_type_form.tpl 判斷
+echo Tools::upload('link', 'img') ?: Tools::$file_error;

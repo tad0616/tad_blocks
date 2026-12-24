@@ -196,7 +196,10 @@
         $('.upload_img').on('change', function() {
             console.log($(this).data("id"));
             $(this).upload('<{$xoops_url}>/modules/tad_blocks/type/link/upload.php',{op:'upload', sort: $(this).data("id")}, function(img_url) {
-                console.log(img_url);
+                if (!/^https?:/.test(img_url)) {
+                    alert($('<div>').html(img_url).text());
+                    return;
+                }
                 $('#demo_pic' + $(this).data("id")).css('background-image','url('+img_url+')');
                 $('#img_url' + $(this).data("id")).val(img_url);
             }, 'html');
@@ -234,7 +237,10 @@
             var sort = $(this).data("id");
             console.log(sort);
             $(this).upload('<{$xoops_url}>/modules/tad_blocks/type/link/upload.php',{op:'upload' , sort: sort}, function(img_url) {
-                console.log(img_url);
+                if (!/^https?:/.test(img_url)) {
+                    alert($('<div>').html(img_url).text());
+                    return;
+                }
                 $('#demo_pic' + sort).css('background-image','url('+img_url+')');
                 $('#img_url' + sort).val(img_url);
             }, 'html');
