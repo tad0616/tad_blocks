@@ -1,4 +1,4 @@
-tad_blocks 4.0 (Unreleased)
+tad_blocks 4.0 (Released 2026-12-25)
 =================================================
 1. Attachments now use the new attachment tool, which requires TadTools 4.1.3 or later
 2. Fixed new blocks being left empty and unmanageable when an attachment was not allowed. The block is now saved and the message names the file that was rejected
