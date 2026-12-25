@@ -28,7 +28,7 @@
 ## 編碼慣例
 
 - **區塊類型外掛結構**：每個 `type/<類型>/` 需有 `config.php`（設定 `$default`，至少含 `title`）、`func.php`（提供 `get_content($bid)` 與 `mk_content($bid, $TDC)`）、`sub_type_form.tpl`，以及 `tchinese.php`／`english.php` 兩個語系檔（由 `language/*/main.php` 自動載入）。`type/` 下的目錄會被自動當成類型，不要放非類型的目錄。
-- 類型的欄位資料以 `TadDataCenter('tad_blocks')`、`col_name='bid'` 存取；上傳檔案透過 tadtools `TadUpFiles`。
+- 類型的欄位資料以 `TadDataCenter('tad_blocks')`、`col_name='bid'` 存取；上傳檔案透過 `class/Tools.php` 的 `files()`、`save_files()`、`upload()`（內部使用 tadtools `TadFiles`，需 TadTools 4.1.3 以上），不要再使用 `TadUpFiles`。
 - 未指定類型（所見即所得）的內容儲存前會經 `AccessibilityFixer::of()` 處理，保留此流程。
 - **無障礙修正 API**：程式中凡有呼叫 `Wcag::amend()` 者，一律改用 `AccessibilityFixer::of()`；新增程式也不得再使用 `Wcag::amend()`。改寫時一併確認 `use` 匯入與命名空間正確，並核對參數與回傳值的用法與原呼叫相符。
 
