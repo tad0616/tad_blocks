@@ -36,6 +36,12 @@ class Tools
     public static function files($dirname = 'tad_blocks', $subdir = '')
     {
         if (!class_exists(TadFiles::class)) {
+            $autoloader = XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+            if (is_file($autoloader)) {
+                require $autoloader;
+            }
+        }
+        if (!class_exists(TadFiles::class)) {
             xoops_loadLanguage('main', 'tad_blocks');
             redirect_header(XOOPS_URL . '/', 5, _MD_TAD_BLOCKS_NEED_TADTOOLS);
         }
@@ -59,6 +65,12 @@ class Tools
     {
         // 即時上傳的程式只載入 mainfile.php，語言檔要自行載入
         xoops_loadLanguage('main', 'tad_blocks');
+        if (!class_exists(TadFiles::class)) {
+            $autoloader = XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+            if (is_file($autoloader)) {
+                require $autoloader;
+            }
+        }
         if (!class_exists(TadFiles::class)) {
             self::$file_error = _MD_TAD_BLOCKS_NEED_TADTOOLS;
             return '';
