@@ -3,7 +3,7 @@
 $modversion = [];
 
 $modversion['name']        = _MI_TADBLOCKS_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '4.0.2-Stable' : '4.02';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '4.0.1-Stable' : '4.01';
 $modversion['description'] = _MI_TADBLOCKS_DESC;
 $modversion['author']      = _MI_TADBLOCKS_AUTHOR;
 $modversion['credits']     = _MI_TADBLOCKS_CREDITS;
@@ -14,8 +14,9 @@ $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
 // release: 2026-12-25 v4.0
-$modversion['release_date']        = '2026-12-27'; // release: 2026-12-27 v4.0.1
+$modversion['release_date']        = '2026-12-28'; // release: 2026-12-28 v4.01
 $modversion['module_website_url']  = 'https://www.tad0616.net';
+$modversion['module_github_repository'] = 'tad0616/' . basename(__DIR__);
 $modversion['module_website_name'] = _MI_TADBLOCKS_AUTHOR_WEB;
 $modversion['module_status']       = 'release';
 $modversion['author_website_url']  = 'https://www.tad0616.net';
