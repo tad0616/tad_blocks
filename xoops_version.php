@@ -3,7 +3,7 @@
 $modversion = [];
 
 $modversion['name']        = _MI_TADBLOCKS_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '4.0.1-Stable' : '4.01';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '4.0.2-Stable' : '4.02';
 $modversion['description'] = _MI_TADBLOCKS_DESC;
 $modversion['author']      = _MI_TADBLOCKS_AUTHOR;
 $modversion['credits']     = _MI_TADBLOCKS_CREDITS;
